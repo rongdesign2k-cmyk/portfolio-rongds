@@ -1,0 +1,133 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Khôi, The Visual Maker</title>
+<meta name="claude:search" content="Portfolio cá nhân tương tác cho một graphic designer Việt Nam, có nhân vật mascot, poster wall, brand guideline, mockup bao bì và chế độ sáng tối. Phong cách editorial, art toy.">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f5f1e8;--ink:#17161b;--blue:#2536d9;--red:#ff4d1f;--lime:#d4f23c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1b1a20;--ink:#f6f3ea;--blue:#7684ff}}
+:root[data-theme=dark]{--bg:#1b1a20;--ink:#f6f3ea;--blue:#7684ff}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:calc(60px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",sans-serif;overflow-x:hidden;transition:background .5s,color .5s}
+h1,h2,h3,.d{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.18;text-transform:uppercase}
+h2{font-size:clamp(3rem,10vw,9rem)}h3{font-size:2rem}
+section{padding:90px 5vw;position:relative}a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:2px solid;border-radius:99px;padding:8px 18px;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+header{position:fixed;top:0;left:0;right:0;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) 4vw 10px;background:var(--bg);transition:translate .4s}
+header.off{translate:0 -100%}nav{display:flex;gap:20px;align-items:center;font-weight:600}nav a:hover{color:var(--red)}
+.logo{font:1.7rem Anton}.logo i,.ac{display:inline-block;width:.22em;height:.7em;background:var(--red);transform:skew(-38deg);border-radius:3px;margin-left:.2em}
+#th{width:44px;height:44px;padding:0;display:grid;place-items:center}
+#th i{width:20px;height:20px;border-radius:50%;background:var(--red);transition:.5s}
+:root.dk #th i{background:transparent;box-shadow:inset -7px -4px 0 var(--lime);rotate:-30deg}
+.hero{min-height:100vh;display:grid;place-items:center;overflow:hidden;padding-top:80px}
+.hero h1{font-size:23vw;line-height:.95;text-align:center;animation:up 1s both}
+.hero h1 span{display:block}.hero h1 span+span{color:transparent;-webkit-text-stroke:2px var(--ink);margin-top:.12em}
+@keyframes up{from{clip-path:inset(100% 0 0);translate:0 60px}to{clip-path:inset(-20% 0 0)}}
+.abs{position:absolute}.hm{width:min(60vw,430px);bottom:20px;left:50%;margin-left:calc(min(60vw,430px)/-2);z-index:2}
+.m{width:100%;display:block;filter:drop-shadow(0 18px 14px #0004);animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -10px;rotate:1deg}}.eye{animation:bl 4s infinite;transform-origin:100px 91px}@keyframes bl{96%{transform:scaleY(.1)}}
+.chip{z-index:3;background:var(--lime);color:#17161b;padding:6px 14px;font-weight:800;rotate:-6deg}
+.art{display:block;width:100%;height:auto;cursor:pointer}.art:hover{filter:url(#warp)}
+.rv>svg{clip-path:inset(100% 0 0);transition:clip-path .9s cubic-bezier(.7,0,.2,1)}.rv.in>svg{clip-path:inset(0)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:5vw;align-items:center}
+.m2{max-width:360px;justify-self:center;width:100%}
+.paper{background:var(--blue);color:#fff;padding:30px;rotate:-2deg;font-size:1.15rem}
+.tools{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px}.tools button:hover{background:var(--red);color:#fff;rotate:-5deg}
+.row{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;border:0;border-bottom:2px solid;border-radius:0;padding:12px 0;font:clamp(1.8rem,5vw,4rem)/1.3 Anton}
+.row small{font:600 .9rem "Be Vietnam Pro"}.row:hover{color:var(--red);padding-left:20px}
+.mas{columns:2;column-gap:3vw;margin-top:40px}.mas>*{break-inside:avoid;margin-bottom:3vw}.mas>:nth-child(2){padding-top:60px}
+.guide{display:grid;grid-template-columns:2fr 1fr 1fr;gap:4px;margin-top:30px}.guide>div{padding:28px;min-height:190px;border:1px solid}
+.sw{color:#fff;display:flex;align-items:end;font-weight:800}
+.wall{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:30px}.wall>:first-child{grid-area:span 2/span 2}
+.stage{height:420px;display:grid;place-items:center;perspective:1000px}.box{width:200px;height:280px;position:relative;transform-style:preserve-3d;transition:transform .6s}
+.box div{position:absolute;display:grid;place-items:center;font:3rem/1.2 Anton;text-align:center;color:#17161b}
+.f,.b{width:200px;height:280px;background:var(--lime);transform:translateZ(50px)}.b{transform:rotateY(180deg) translateZ(50px)}
+.s,.s2{width:100px;height:280px;left:50px;background:var(--red);transform:rotateY(90deg) translateZ(100px)}.s2{transform:rotateY(-90deg) translateZ(100px)}
+.t{width:200px;height:100px;top:-50px;background:#fff;transform:rotateX(90deg)}
+.posters{columns:4 180px;column-gap:14px;margin-top:30px}.posters>*{margin-bottom:14px;break-inside:avoid}
+.full{padding:0;height:100vh;overflow:hidden}.full>svg{width:100%;height:100%}.full h2{position:absolute;bottom:30px;left:5vw;color:#fff}
+.film{background:#17161b;color:var(--lime);overflow:hidden;padding:40px 0;margin:30px 0 16px}.film div{white-space:nowrap;font:clamp(4rem,14vw,11rem)/1.3 Anton;animation:run 12s linear infinite}
+.film.p div{animation-play-state:paused}@keyframes run{to{translate:-50% 0}}
+.lab{background:var(--red);color:#17161b;overflow:hidden}.sx{white-space:nowrap}.lab .m2{margin:auto;rotate:8deg}
+.end{background:var(--blue);color:#fff}:root.dk .end{background:#2536d9}.end h2{font-size:clamp(3.5rem,13vw,12rem)}
+.end button{font-weight:800;font-size:1.2rem;padding:18px 30px;background:var(--lime);color:#17161b;border:0}
+dialog{width:min(92vw,620px);border:0;padding:20px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#000d}
+dialog svg{max-height:62vh;width:100%}dialog nav{justify-content:space-between;margin-top:12px}
+#cur{position:fixed;left:0;top:0;width:14px;height:34px;background:var(--lime);mix-blend-mode:difference;border-radius:5px;pointer-events:none;z-index:99;display:none}
+@media(max-width:700px){nav a{display:none}.guide{grid-template-columns:1fr 1fr}.guide>:first-child{grid-column:span 2}.wall{grid-template-columns:1fr 1fr}.hero h1{margin-bottom:30vh}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<radialGradient id="sk" cx=".35" cy=".3"><stop stop-color="#ffd9b8"/><stop offset="1" stop-color="#d9976d"/></radialGradient>
+<linearGradient id="jk" x2="1" y2="1"><stop stop-color="#ff7a45"/><stop offset="1" stop-color="#d93308"/></linearGradient>
+<filter id="warp"><feTurbulence baseFrequency=".01 .04" numOctaves="1"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter></defs></svg>
+<div id="cur"></div>
+<header><a class="logo" href="#top">KHÔI<i></i></a><nav><a href="#about">Về tôi</a><a href="#works">Dự án</a><a href="#lab">Lab</a><a href="#contact">Liên hệ</a><button id="th" aria-label="Đổi giao diện sáng tối"><i></i></button></nav></header>
+
+<section class="hero" id="top">
+<h1 data-p="8"><span>Visual</span><span>Maker</span></h1>
+<div class="abs hm" data-p="-18" data-m="hero"></div>
+<div class="abs" data-p="40" style="width:15vw;left:4vw;top:17%;rotate:-9deg" data-a="0"></div>
+<div class="abs" data-p="-45" style="width:13vw;right:5vw;top:52%;rotate:11deg" data-a="3"></div>
+<b class="abs chip" data-p="30" style="right:8vw;top:20%">Design is my language</b>
+<small class="abs" style="left:4vw;bottom:24px">Khôi, graphic designer<br>16.05°N 108.20°E<br>Portfolio 2026</small>
+<a class="abs" href="#about" style="right:4vw;bottom:24px;text-align:center;z-index:3">Cuộn<br><i class="ac" style="animation:bob 1.2s infinite"></i></a>
+</section>
+
+<section id="about" class="two"><div class="m2" data-m="about"></div><div><h2>Xin chào, mình là Khôi</h2><p class="paper">Mình làm thiết kế như nói tiếng Việt: một dấu nhỏ có thể đổi cả nghĩa. Nhận diện, ấn phẩm, bao bì và chuyển động, cái nào cũng bắt đầu từ việc tìm đúng “dấu”.</p></div></section>
+
+<section class="two"><div><h2>Đồ nghề</h2><div class="tools"><button class="mg">✒ Illustrator</button><button class="mg">◐ Photoshop</button><button class="mg">▤ InDesign</button><button class="mg">◇ Figma</button><button class="mg">▶ After Effects</button><button class="mg">⬢ Blender</button></div><p id="say" style="margin-top:20px" aria-live="polite">Chạm vào một công cụ.</p></div><div class="m2" data-m="skills"></div></section>
+
+<section id="works"><div class="two"><h2>Dự án chọn lọc</h2><div style="max-width:220px" data-m="guide"></div></div><div id="index"></div><div class="mas"><div data-a="1"></div><div data-a="2"></div><div data-a="4"></div><div data-a="5"></div></div></section>
+
+<section><h2>Sen Trà</h2><p>Case study nhận diện: một ngụm tĩnh giữa phố đông.</p><div class="guide"><div><div class="d" style="font-size:clamp(3rem,8vw,6rem)">sen<i class="ac"></i>trà</div>Logo chính. Khoảng thở bằng chiều cao chữ “s”.</div><div class="sw" style="background:#2536d9">Mực #2536D9</div><div class="sw" style="background:#ff4d1f">Son #FF4D1F</div><div><span class="d" style="font-size:4rem">Ăắ</span><br>Anton cho tiêu đề</div><div>Be Vietnam Pro cho nội dung, đủ dấu và dễ đọc.</div><div data-a="2" style="padding:0"></div></div></section>
+
+<section><h2>Social campaign</h2><div class="wall"><div data-a="3"></div><div data-a="0"></div><div data-a="5"></div><div data-a="1"></div><div data-a="4"></div></div></section>
+
+<section class="two"><div><h2>Bao bì</h2><p>Hộp Sen Trà. Xoay để xem từng mặt.</p><div class="tools"><button data-r="-8,-25">Phối cảnh</button><button data-r="0,0">Mặt trước</button><button data-r="0,-90">Cạnh</button><button data-r="0,180">Mặt sau</button><button data-r="-75,0">Nắp</button></div></div><div class="stage"><div class="box" id="box" style="transform:rotateX(-8deg) rotateY(-25deg)"><div class="f">SEN<br>TRÀ</div><div class="b">100<br>gram</div><div class="s">ƯỚP<br>SEN</div><div class="s2">´</div><div class="t">´</div></div></div></section>
+
+<section><h2>Poster wall</h2><div class="posters"><div data-a="0"></div><div data-a="4"></div><div data-a="2"></div><div data-a="5"></div><div data-a="3"></div><div data-a="1"></div></div></section>
+
+<section class="full"><svg id="ph" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice"><rect width="800" height="600" fill="#2536d9"/><circle cx="400" cy="270" r="170" fill="#ff4d1f"/><path d="M0 430L190 250 300 370 470 190 800 450V600H0Z" fill="#17161b"/><path d="M0 500Q200 440 400 500T800 490V600H0Z" fill="#d4f23c"/><path d="M455 40L520 40 380 230 345 230Z" fill="#f5f1e8"/></svg><h2>Núi mang dấu</h2></section>
+
+<section><h2>Motion</h2><div class="film" id="film"><div>CHUYỂN ĐỘNG ´ CHUYỂN ĐỘNG ´ CHUYỂN ĐỘNG ´ CHUYỂN ĐỘNG ´ </div></div><button id="play">Tạm dừng</button></section>
+
+<section class="lab" id="lab"><h2 class="sx">Phá dấu, thử sai, làm lại</h2><div class="m2" data-m="lab"></div><h2 class="sx" style="text-align:right">Sắc huyền hỏi ngã nặng</h2></section>
+
+<section class="end two" id="contact"><div><h2>Làm gì đó hay ho đi!</h2><p>Có brief, có ý tưởng, hay chỉ có một ly cà phê, cứ nhắn mình.</p><br><button class="mg" id="mail">Sao chép email</button><p id="ok" aria-live="polite">hello@example.com</p></div><div class="m2" data-m="contact"></div></section>
+
+<dialog id="dlg"><div id="big"></div><h3 id="cap"></h3><p id="note"></p><nav><button id="pv">Trước</button><button id="cl">Đóng</button><button id="nx">Sau</button></nav></dialog>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// một nhân vật duy nhất, chỉ đổi tay và biểu cảm
+const P={hero:['62 168Q20 190 52 224',52,224,'140 168Q188 150 172 92',172,92,0,'<path d="M160 130L198 36" stroke="#d4f23c" stroke-width="10" stroke-linecap="round"/>'],about:['62 168Q35 210 48 238',48,238,'140 170Q165 215 112 192',112,192,0,''],skills:['62 168Q20 160 20 118',20,118,'140 168Q180 160 180 118',180,118,1,'<g fill="#d4f23c"><rect x="6" y="80" width="28" height="28" rx="6"/><circle cx="180" cy="94" r="15"/></g>'],guide:['62 168Q35 210 52 232',52,232,'140 168Q165 175 192 154',192,154,0,''],lab:['62 168Q15 130 36 70',36,70,'140 168Q190 130 164 70',164,70,2,''],contact:['62 168Q30 205 46 235',46,235,'140 168Q192 170 178 112',178,112,1,'']};
+function mascot(k){const[l,x,y,r,a,b,e,prop]=P[k],arm=d=>`<path d="M${d}" fill="none" stroke="url(#jk)" stroke-width="26" stroke-linecap="round"/>`;
+return`<svg class="m" viewBox="0 0 200 320" role="img" aria-label="Nhân vật Khôi"><path d="M70 220L62 290H94L100 245 106 290H138L130 220Z" fill="#2b2a35"/><g fill="#f5f1e8" stroke="#17161b" stroke-width="3"><rect x="48" y="282" width="50" height="24" rx="12"/><rect x="102" y="282" width="50" height="24" rx="12"/></g>${arm(l)}<path d="M66 146Q100 132 134 146L148 232Q100 248 52 232Z" fill="url(#jk)"/><path d="M82 143L100 176 118 143Z" fill="#f5f1e8"/><path d="M122 180L134 180 122 204 114 204Z" fill="#d4f23c"/>${arm(r)}<g fill="url(#sk)"><circle cx="${x}" cy="${y}" r="13"/><circle cx="${a}" cy="${b}" r="13"/><circle cx="45" cy="95" r="11"/><circle cx="155" cy="95" r="11"/><rect x="48" y="35" width="104" height="108" rx="46"/></g><path d="M46 88Q36 24 104 26Q166 28 154 90Q142 60 120 56Q90 76 46 88Z" fill="#17161b"/><path d="M118 4L138 6 112 34 100 32Z" fill="#d4f23c"/><g fill="none" stroke="#2536d9" stroke-width="5"><circle cx="78" cy="91" r="17"/><circle cx="122" cy="91" r="17"/><path d="M95 91H105"/></g><g class="eye" fill="#17161b"><circle cx="79" cy="92" r="5"/>${e==2?'<rect x="114" y="90" width="15" height="4"/>':'<circle cx="121" cy="92" r="5"/>'}</g><path d="${['M88 120Q102 128 115 116','M86 116Q100 142 114 116Z','M88 118H114Q112 140 98 134Z'][e]}" fill="${e?'#8c2b1c':'none'}" stroke="#8c2b1c" stroke-width="4" stroke-linecap="round"/>${prop}</svg>`}
+$$('[data-m]').forEach(el=>el.innerHTML=mascot(el.dataset.m));
+const A=[['Chợ Đêm','#ff4d1f','#d4f23c',140],['Phố Mưa','#2536d9','#f5f1e8',125],['Sen Trà','#d4f23c','#17161b',100],['Cà Phê Sáng','#17161b','#ff4d1f',130],['Tết Mới','#f0245a','#ffd23c',150],['Gió Biển','#0b8f7c','#f5f1e8',100]];
+function art(i){const[t,b,f,h]=A[i],s=[`<circle cx="50" cy="${h*.42}" r="34"/><circle cx="50" cy="${h*.42}" r="16" fill="${b}"/>`,[0,1,2,3,4,5].map(n=>`<path d="M${n*20+10} 10l8 0-24 ${h*.65}-8 0Z"/>`).join(''),`<path d="M50 15Q90 50 50 ${h*.7}Q10 50 50 15ZM8 40Q45 40 46 ${h*.72}Q8 70 8 40ZM92 40Q55 40 54 ${h*.72}Q92 70 92 40Z"/>`][i%3];
+return`<svg class="art" viewBox="0 0 100 ${h}" data-i="${i}" tabindex="0" role="button" aria-label="Mở ${t}"><rect width="100" height="${h}" fill="${b}"/><g fill="${f}">${s}<text x="6" y="${h-8}" font-family="Anton" font-size="${t.length>8?13:19}">${t.toUpperCase()}</text></g></svg>`}
+$$('[data-a]').forEach(el=>{el.innerHTML=art(+el.dataset.a);el.classList.add('rv')});
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')));$$('.rv').forEach(e=>io.observe(e));
+$('#index').innerHTML=[[0,'Sự kiện'],[1,'Poster'],[2,'Nhận diện'],[3,'Bao bì']].map(([i,c])=>`<button class="row" data-i="${i}"><span>${A[i][0]}</span><small>${c}</small></button>`).join('');
+let cur=0;const notes=['Brief: một hình ảnh nhận ra được từ xa.','Concept và moodboard: chất liệu đường phố Việt.','Sketch, artwork và ứng dụng: thay bằng ảnh thật của dự án.'];
+function show(i){cur=(i+A.length)%A.length;$('#big').innerHTML=art(cur);$('#cap').textContent=A[cur][0];$('#note').innerHTML=notes.join('<br>');$('#dlg').open||$('#dlg').showModal()}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(t&&!$('#dlg').contains(t))show(+t.dataset.i)});
+document.addEventListener('keydown',e=>{if($('#dlg').open){if(e.key=='ArrowRight')show(cur+1);if(e.key=='ArrowLeft')show(cur-1)}else if(e.key=='Enter'&&e.target.matches('svg[data-i]'))show(+e.target.dataset.i)});
+$('#pv').onclick=()=>show(cur-1);$('#nx').onclick=()=>show(cur+1);$('#cl').onclick=()=>$('#dlg').close();
+const root=document.documentElement,mq=matchMedia('(prefers-color-scheme:dark)');let saved;try{saved=localStorage.getItem('theme')}catch{}
+function theme(){const d=saved?saved=='dark':mq.matches;root.classList.toggle('dk',d);saved&&(root.dataset.theme=saved)}theme();mq.onchange=theme;
+$('#th').onclick=()=>{saved=root.classList.contains('dk')?'light':'dark';try{localStorage.setItem('theme',saved)}catch{}theme()};
+$$('.tools button:not([data-r])').forEach(b=>b.onclick=()=>$('#say').textContent='Khôi đang mở '+b.textContent.slice(2)+'.');
+$$('[data-r]').forEach(b=>b.onclick=()=>{const[x,y]=b.dataset.r.split(',');$('#box').style.transform=`rotateX(${x}deg) rotateY(${y}deg)`});
+$('#play').onclick=e=>e.target.textContent=$('#film').classList.toggle('p')?'Phát':'Tạm dừng';
+$('#mail').onclick=()=>navigator.clipboard.writeText('hello@example.com').then(()=>$('#ok').textContent='Đã sao chép hello@example.com',()=>$('#ok').textContent='Hãy chép tay: hello@example.com');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(matchMedia('(pointer:fine)').matches&&!calm){const c=$('#cur');c.style.display='block';
+addEventListener('mousemove',e=>{c.style.transform=`translate(${e.clientX+10}px,${e.clientY+8}px) skew(-30deg)`;const dx=e.clientX/innerWidth-.5,dy=e.clientY/innerHeight-.5;$$('[data-p]').forEach(el=>el.style.translate=`${dx*el.dataset.p}px ${dy*el.dataset.p}px`)});
+$$('.mg').forEach(b=>{b.onmousemove=e=>{const r=b.getBoundingClientRect();b.style.translate=`${(e.clientX-r.x-r.width/2)*.3}px ${(e.clientY-r.y-r.height/2)*.4}px`};b.onmouseleave=()=>b.style.translate=''})}
+let last=0;addEventListener('scroll',()=>{$('header').classList.toggle('off',scrollY>last&&scrollY>200);last=scrollY;if(calm)return;
+$$('.sx').forEach((el,i)=>el.style.translate=`${(el.getBoundingClientRect().top-innerHeight/2)*(i?-.3:.3)}px 0`);
+const r=$('.full').getBoundingClientRect();$('#ph').style.scale=1+Math.min(.25,Math.abs(r.top)/3000)},{passive:true});
+</script></body></html>
