@@ -221,9 +221,43 @@ header:after{content:"";position:absolute;left:0;bottom:-1px;width:18%;height:1p
 .skill-mark svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .skill-feature:hover .skill-mark{transform:translateY(-3px) rotate(-5deg) scale(1.08);filter:drop-shadow(0 0 8px #e6ef3866)}
 @media(max-width:650px){.skill-mark{width:30px;height:30px}}
+
+/* DAY / NIGHT SWITCH */
+.theme-toggle{position:relative;display:inline-flex;align-items:center;gap:9px;padding:7px 11px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font:9px "DM Mono",monospace;letter-spacing:.1em;white-space:nowrap;overflow:hidden;transition:background .35s,border-color .35s,color .35s,transform .25s;}
+.theme-toggle:hover{transform:translateY(-2px);border-color:var(--acid);box-shadow:0 5px 20px #e6ef3822}
+.theme-icon{width:18px;height:18px;display:grid;place-items:center;transition:transform .65s cubic-bezier(.2,.8,.2,1),opacity .3s;}
+.theme-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.theme-sun{color:#f7bd45;filter:drop-shadow(0 0 5px #f7bd4577)}.theme-moon{position:absolute;left:11px;color:#7d8ce9;opacity:0;transform:translateY(18px) rotate(-90deg)}
+.theme-toggle-label{padding-left:1px}
+body[data-theme="day"]{--bg:#f3f2e9;--panel:rgba(255,255,250,.88);--ink:#20251a;--muted:#626957;--line:#596b252b;--acid:#607900;--orange:#bd641f;color-scheme:light}
+body[data-theme="day"]:before{background:radial-gradient(ellipse at 52% 28%,#ffffff 0%,#e6edcf 38%,#f3f2e9 78%);opacity:1}
+body[data-theme="day"]:after{background-image:linear-gradient(#53651a0b 1px,transparent 1px),linear-gradient(90deg,#53651a0b 1px,transparent 1px)}
+body[data-theme="day"] header{background:#f5f5e9dc;border-bottom-color:#60790030}
+body[data-theme="day"] .hero-card{background:rgba(255,255,248,.82);box-shadow:0 18px 45px #24300e16}
+body[data-theme="day"] .hero-card p{color:#454b3c}
+body[data-theme="day"] .skill-icon{box-shadow:0 6px 14px #26310e1c}
+body[data-theme="day"] .tool{background:rgba(255,255,250,.8)}
+body[data-theme="day"] .tool:hover{background:#e8edcf}
+body[data-theme="day"] .process{background:rgba(255,255,250,.82)}
+body[data-theme="day"] .project-visual{background:#e4e8d5}
+body[data-theme="day"] .empty{border-color:#687b343d}
+body[data-theme="day"] .skill-feature{background:linear-gradient(135deg,#ffffffd9,#f7f8ef);border-color:#65772b35}
+body[data-theme="day"] .skill-feature:hover{background:linear-gradient(135deg,#e9efce,#fff)}
+body[data-theme="day"] .skill-tags i{color:#4b553b;border-color:#66773542}
+body[data-theme="day"] .mindset-cloud span{color:#35402a;border-color:#60790040}
+body[data-theme="day"] .mindset-cloud span:hover{background:var(--acid);color:white}
+body[data-theme="day"] .contact-modal-panel,body[data-theme="day"] .project-modal-panel{background:#f6f6ed;color:#20251a}
+body[data-theme="day"] .modal-details p,body[data-theme="day"] .contact-modal-info>p{color:#626957}
+body[data-theme="day"] .modal-thumb{border-color:#687b343d}
+body[data-theme="day"] .theme-sun{opacity:0;transform:translateY(-18px) rotate(90deg)}
+body[data-theme="day"] .theme-moon{opacity:1;transform:translateY(0) rotate(0)}
+body,body:before,header,.hero-card,.tool,.process,.skill-feature,.project-visual,.filter,.empty{transition:background-color .45s,color .45s,border-color .45s}
+@media(max-width:950px){.navlinks{gap:8px}.theme-toggle{padding:7px 9px}.theme-toggle-label{display:none}}
+@media(max-width:620px){.navlinks{gap:6px}.theme-toggle{padding:7px;border-radius:50%;width:34px;height:34px;justify-content:center}.theme-toggle .theme-icon{left:7px}.navlinks .cta{padding:9px 10px}}
+@media(prefers-reduced-motion:reduce){.theme-icon,.theme-toggle,body,body:before,header{transition:none!important}}
 </style></head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="/">RONG<span>.</span>DESIGN</a><nav class="navlinks"><a href="/about">GIỚI THIỆU</a><a href="/toolkit">CÔNG CỤ</a><a href="/projects">DỰ ÁN</a><a href="/process">QUY TRÌNH</a><a class="cta" href="/contact">LIÊN HỆ ↗</a></nav></div></header>
+<header><div class="wrap nav"><a class="brand" href="/">RONG<span>.</span>DESIGN</a><nav class="navlinks"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Chuyển sang giao diện ban ngày" aria-pressed="false"><span class="theme-icon theme-sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></span><span class="theme-icon theme-moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.6 8.6 0 1 0 20.2 15.4Z"/><path d="m16.8 3 .5 1.5 1.5.5-1.5.5-.5 1.5-.5-1.5-1.5-.5 1.5-.5z"/></svg></span><span class="theme-toggle-label">NGÀY / ĐÊM</span></button><a href="/about">GIỚI THIỆU</a><a href="/toolkit">CÔNG CỤ</a><a href="/projects">DỰ ÁN</a><a href="/process">QUY TRÌNH</a><a class="cta" href="/contact">LIÊN HỆ ↗</a></nav></div></header>
 <div id="reading-progress"></div><div id="cursor-aura"></div>
 <main id="top">
 <section class="hero wrap">
@@ -353,4 +387,12 @@ function openContactModal(){const m=document.getElementById("contactModal");if(!
 function closeContactModal(){const m=document.getElementById("contactModal");if(!m)return;m.classList.remove("open");m.setAttribute("aria-hidden","true");document.body.style.overflow="";}
 document.addEventListener("click",e=>{if(e.target.closest("[data-contact-close]"))closeContactModal();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeContactModal();});
+
+(function(){
+const button=document.getElementById('themeToggle');if(!button)return;
+const root=document.body;let saved=null;try{saved=localStorage.getItem('rong-design-theme')}catch(e){}
+const initial=saved==='day'||saved==='night'?saved:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'day':'night');
+function setTheme(theme,animate){root.dataset.theme=theme;const day=theme==='day';button.setAttribute('aria-pressed',String(day));button.setAttribute('aria-label',day?'Chuyển sang giao diện ban đêm':'Chuyển sang giao diện ban ngày');if(animate){button.classList.remove('theme-burst');void button.offsetWidth;button.classList.add('theme-burst');}try{localStorage.setItem('rong-design-theme',theme)}catch(e){}}
+setTheme(initial,false);button.addEventListener('click',()=>setTheme(root.dataset.theme==='day'?'night':'day',true));
+})();
 </script></body></html>
