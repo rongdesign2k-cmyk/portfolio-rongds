@@ -150,6 +150,30 @@ body.route-page .page-intro{animation:routeReveal .5s ease both}
 @keyframes routeReveal{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 .navlinks a[aria-current="page"]{color:var(--acid)}
 @media(max-width:620px){.page-intro{padding:76px 0 30px}.page-intro h1{font-size:16vw}.page-intro:after{bottom:15px}}
+
+/* THEME SWITCH — REFINED ORBIT CONTROL */
+.theme-toggle{height:42px;min-width:142px;padding:0 13px 0 45px;position:relative;display:inline-flex;align-items:center;justify-content:flex-start;gap:0;border:1px solid #e6ef3838;border-radius:12px;background:linear-gradient(135deg,#171d12,#0d110a);color:#e9edda;font:9px "DM Mono",monospace;letter-spacing:.13em;overflow:hidden;box-shadow:inset 0 1px 0 #ffffff0b,0 3px 12px #00000020;transition:background .45s,border-color .35s,box-shadow .35s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.theme-toggle:before{content:"";position:absolute;left:7px;top:6px;width:28px;height:28px;border-radius:9px;background:linear-gradient(145deg,#333d1a,#202913);border:1px solid #e6ef3850;box-shadow:0 0 16px #e6ef381b,inset 0 1px 0 #ffffff18;transition:background .45s,border-color .4s,transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.theme-toggle:hover{transform:translateY(-2px);border-color:#e6ef3880;box-shadow:0 7px 22px #0005,0 0 18px #e6ef3814}
+.theme-toggle:active{transform:translateY(0) scale(.96)}
+.theme-toggle .theme-icon{position:absolute;z-index:1;left:13px;top:12px;width:16px;height:16px;display:grid;place-items:center;pointer-events:none;transition:opacity .35s,transform .65s cubic-bezier(.2,1.4,.35,1)}
+.theme-toggle .theme-icon svg{width:16px;height:16px;stroke-width:1.65}
+.theme-toggle .theme-sun{color:#e9ef65;opacity:1;transform:rotate(0) scale(1);filter:drop-shadow(0 0 4px #e9ef6580)}
+.theme-toggle .theme-moon{left:13px;opacity:0;transform:rotate(-115deg) scale(.25);color:#c7d3ff;filter:drop-shadow(0 0 5px #9caeff70)}
+.theme-toggle-label{position:relative;z-index:1;padding:0 0 0 1px;color:#dce4bf;transition:color .35s,letter-spacing .35s}
+body[data-theme="day"] .theme-toggle{background:linear-gradient(135deg,#fff,#f0f2e7);border-color:#526b1240;color:#27311c;box-shadow:inset 0 1px 0 #fff,0 2px 8px #26351a0a}
+body[data-theme="day"] .theme-toggle:before{background:linear-gradient(145deg,#e7edcf,#dce6b9);border-color:#82944a70;box-shadow:0 0 15px #9dbb4a30,inset 0 1px 0 #ffffff}
+body[data-theme="day"] .theme-toggle .theme-sun{opacity:0;transform:rotate(115deg) scale(.25)}
+body[data-theme="day"] .theme-toggle .theme-moon{opacity:1;transform:rotate(0) scale(1)}
+body[data-theme="day"] .theme-toggle-label{color:#435322}
+.theme-toggle.theme-burst:before{animation:theme-orbit-pop .65s cubic-bezier(.2,1.4,.35,1)}
+.theme-toggle.theme-burst .theme-icon{animation:theme-icon-pop .65s cubic-bezier(.2,1.4,.35,1)}
+@keyframes theme-orbit-pop{0%{transform:scale(.82) rotate(-18deg)}45%{transform:scale(1.16) rotate(8deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes theme-icon-pop{0%{filter:brightness(1);scale:.65}45%{filter:brightness(1.5);scale:1.2}100%{filter:brightness(1);scale:1}}
+@media(max-width:950px){.theme-toggle{min-width:42px;width:42px;padding:0;justify-content:center}.theme-toggle-label{display:none}}
+@media(max-width:620px){.theme-toggle{width:36px;height:36px;min-width:36px;border-radius:11px}.theme-toggle:before{left:3px;top:3px;width:28px;height:28px}.theme-toggle .theme-icon{left:9px;top:9px}}
+@media(prefers-reduced-motion:reduce){.theme-toggle:before,.theme-toggle .theme-icon,.theme-toggle-label{transition:none!important}.theme-toggle.theme-burst:before,.theme-toggle.theme-burst .theme-icon{animation:none!important}}
+
 </style>
 <style>
 /* CONTACT POPUP */
@@ -467,7 +491,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeContactModal();
 const button=document.getElementById('themeToggle');if(!button)return;
 const root=document.body;let saved=null;try{saved=localStorage.getItem('rong-design-theme')}catch(e){}
 const initial=saved==='day'||saved==='night'?saved:'night';
-function setTheme(theme,animate){root.dataset.theme=theme;const day=theme==='day';button.setAttribute('aria-pressed',String(day));button.setAttribute('aria-label',day?'Chuyển sang giao diện ban đêm':'Chuyển sang giao diện ban ngày');if(animate){button.classList.remove('theme-burst');void button.offsetWidth;button.classList.add('theme-burst');}try{localStorage.setItem('rong-design-theme',theme)}catch(e){}}
+function setTheme(theme,animate){root.dataset.theme=theme;const day=theme==='day';button.setAttribute('aria-pressed',String(day));button.setAttribute('aria-label',day?'Chuyển sang giao diện ban đêm':'Chuyển sang giao diện ban ngày');const label=button.querySelector('.theme-toggle-label');if(label)label.textContent=day?'CHẾ ĐỘ SÁNG':'CHẾ ĐỘ ĐÊM';if(animate){button.classList.remove('theme-burst');void button.offsetWidth;button.classList.add('theme-burst');setTimeout(()=>button.classList.remove('theme-burst'),750);}try{localStorage.setItem('rong-design-theme',theme)}catch(e){}}
 setTheme(initial,false);button.addEventListener('click',()=>setTheme(root.dataset.theme==='day'?'night':'day',true));
 })();
 </script></body></html>
