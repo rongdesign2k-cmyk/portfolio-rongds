@@ -85,6 +85,38 @@ header{background:rgba(8,10,5,.62);backdrop-filter:blur(24px) saturate(150%);bor
 @media(max-width:620px){body{cursor:auto}#cursor-aura{display:none}.filters{position:relative;top:auto;background:none;backdrop-filter:none}.hero-orbit{width:280px;height:280px;top:47%}.hero-card,.tool,.process{backdrop-filter:blur(14px)}}
 @media(prefers-reduced-motion:reduce){#cursor-aura{display:none}}
 
+
+/* PROJECT DETAIL POPUP */
+.project-visual{width:100%;padding:0;border:0;color:inherit;cursor:pointer;text-align:left}
+.project-open-label{position:absolute;z-index:2;right:18px;bottom:16px;padding:9px 13px;background:var(--acid);color:#111;font:10px "DM Mono";letter-spacing:.1em;opacity:0;transform:translateY(8px);transition:.3s}
+.project-card:hover .project-open-label{opacity:1;transform:none}
+.project-modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s}
+.project-modal.is-open{visibility:visible;opacity:1}
+.project-modal-backdrop{position:absolute;inset:0;background:rgba(3,5,2,.82);backdrop-filter:blur(18px)}
+.project-modal-panel{position:relative;z-index:1;width:min(1180px,100%);max-height:min(88vh,900px);overflow:auto;padding:clamp(20px,3vw,38px);border:1px solid #e6ef3855;border-radius:22px;background:linear-gradient(145deg,rgba(35,41,18,.97),rgba(9,11,6,.98));box-shadow:0 35px 100px #000b;transform:translateY(24px) scale(.985);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.project-modal.is-open .project-modal-panel{transform:none}
+.modal-close{position:absolute;right:24px;top:20px;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:#ffffff0c;font-size:27px;line-height:1;z-index:3;transition:.25s}
+.modal-close:hover{background:var(--acid);color:#111;transform:rotate(90deg)}
+.modal-topline{display:flex;justify-content:space-between;padding:0 55px 20px 0;color:var(--acid);border-bottom:1px solid var(--line)}
+.modal-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(230px,.7fr);gap:clamp(22px,4vw,48px);padding-top:26px}
+.modal-main-image{position:relative;aspect-ratio:4/3;background:#15190c;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.modal-main-image img{width:100%;height:100%;display:block;object-fit:contain;background:#080a05}
+.modal-arrow{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border:1px solid #ffffff55;border-radius:50%;background:#080a05b8;color:#fff;font-size:28px;line-height:1;backdrop-filter:blur(8px)}
+.modal-arrow:hover{background:var(--acid);color:#111}.modal-arrow.prev{left:14px}.modal-arrow.next{right:14px}
+.modal-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.modal-thumb{padding:0;aspect-ratio:1.35;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#171b0c;opacity:.55;transition:.25s}
+.modal-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.modal-thumb.active,.modal-thumb:hover{opacity:1;border:2px solid var(--acid);transform:translateY(-3px)}
+.modal-details{padding:12px 0;display:flex;flex-direction:column;align-items:flex-start}
+.modal-details h2{font:700 clamp(32px,4vw,58px)/.95 "Space Grotesk";letter-spacing:-.07em;margin:20px 0}
+.modal-details p{color:var(--muted);font-size:14px;line-height:1.8}
+.modal-meta{width:100%;margin-top:28px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+.modal-meta span,.modal-hint{font:10px "DM Mono";color:var(--muted);letter-spacing:.12em}
+.modal-meta b{color:var(--acid)}
+.modal-hint{margin-top:auto;padding-top:25px;line-height:1.8}
+body.modal-open{overflow:hidden}
+@media(max-width:760px){.project-modal{padding:10px}.project-modal-panel{max-height:94vh;padding:18px;border-radius:16px}.modal-layout{grid-template-columns:1fr;gap:18px}.modal-details{padding:0}.modal-details h2{font-size:34px;margin:10px 0}.modal-details p{margin:5px 0}.modal-meta{margin-top:10px}.modal-hint{padding-top:12px}.modal-main-image{aspect-ratio:4/3}.modal-thumbs{gap:6px}.modal-topline{font-size:8px}.modal-close{right:14px;top:12px;width:36px;height:36px}}
+
 </style></head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="#top">RONG<span>.</span>DESIGN</a><nav class="navlinks"><a href="#about">ABOUT</a><a href="#tools">TOOLKIT</a><a href="#works">WORKS</a><a href="#process">PROCESS</a><a class="cta" href="#contact">LET'S TALK ↗</a></nav></div></header>
@@ -105,22 +137,36 @@ header{background:rgba(8,10,5,.62);backdrop-filter:blur(24px) saturate(150%);bor
 <section class="manifesto"><div class="wrap"><span class="eyebrow">05 / DESIGN BELIEF</span><h2>Good design<br>starts with a good question.</h2><div class="manifesto-grid"><div><b>Curiosity</b><p>Luôn đặt câu hỏi trước khi chọn lời giải thị giác.</p></div><div><b>Clarity</b><p>Đẹp cần đi cùng khả năng truyền tải rõ ràng.</p></div><div><b>Consistency</b><p>Một hệ thống tốt cần có tiếng nói nhất quán.</p></div><div><b>Craft</b><p>Chăm chút chi tiết để ý tưởng được thể hiện trọn vẹn.</p></div></div></div></section>
 <section class="section" id="contact"><div class="wrap"><div class="contact-grid"><div><span class="eyebrow">06 / GET IN TOUCH</span><h2 class="contact-title">Have a<br>good <span>idea?</span></h2></div><div class="contact-list"><div>EMAIL <span>ADD YOUR EMAIL</span></div><div>BEHANCE <span>ADD PROFILE URL</span></div><div>LINKEDIN <span>ADD PROFILE URL</span></div><div>FACEBOOK <span>ADD PROFILE URL</span></div></div></div></div></section>
 </main><footer class="wrap"><span>© 2026 RONG DESIGN</span><span>DESIGNED WITH INTENTION.</span><a href="#top">BACK TO TOP ↑</a></footer>
+<div class="project-modal" id="projectModal" aria-hidden="true"><div class="project-modal-backdrop" data-modal-close></div><section class="project-modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" type="button" aria-label="Đóng" data-modal-close>×</button><div class="modal-topline mono"><span>PROJECT ARCHIVE / RONG DESIGN</span><span id="modalCounter">01 / 04</span></div><div class="modal-layout"><div class="modal-gallery"><div class="modal-main-image"><img id="modalMainImage" src="" alt=""><button class="modal-arrow prev" id="modalPrev" type="button" aria-label="Ảnh trước">‹</button><button class="modal-arrow next" id="modalNext" type="button" aria-label="Ảnh tiếp">›</button></div><div class="modal-thumbs" id="modalThumbs"></div></div><aside class="modal-details"><span class="eyebrow" id="modalCategory">SELECTED WORK</span><h2 id="modalTitle">Project title</h2><p id="modalDescription"></p><div class="modal-meta"><span>YEAR</span><b id="modalYear"></b></div><div class="modal-hint mono">CLICK THUMBNAILS TO EXPLORE · ESC TO CLOSE</div></aside></div></section></div>
 <script>
 (function(){
 const projects=[
-{title:"KIEUFARM / BRAND SYSTEM",category:"branding",year:"2026",description:"Visual identity · Brand communication",mark:"K",cover:"https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1400&q=85"},
-{title:"FRESH MARKET CAMPAIGN",category:"social",year:"2026",description:"Art direction · Social campaign",mark:"FM",cover:"https://images.unsplash.com/photo-1546549032-9571cd6b27df?auto=format&fit=crop&w=1400&q=85"},
-{title:"MELON / PACKAGING STUDY",category:"packaging",year:"2026",description:"Packaging · Layout system",mark:"PKG",cover:"https://images.unsplash.com/photo-1551751299-1b51cab2694c?auto=format&fit=crop&w=1400&q=85"},
-{title:"TYPE EXPERIMENT 001",category:"print",year:"2025",description:"Typography · Poster design",mark:"Aa",cover:"https://images.unsplash.com/photo-1509223197845-458d87318791?auto=format&fit=crop&w=1400&q=85"},
-{title:"DIGITAL VISUAL / STUDY",category:"digital",year:"2025",description:"Digital composition · Visual exploration",mark:"DX",cover:"https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1400&q=85"},
-{title:"CAMPAIGN ART DIRECTION",category:"social",year:"2025",description:"Key visual · Campaign system",mark:"AD",cover:"https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=85"}
-];
+{title:"KIEUFARM / BRAND SYSTEM",category:"branding",year:"2026",description:"Visual identity · Brand communication",mark:"K",cover:"https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1400&q=85",gallery:["https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1800&q=88","https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1800&q=88","https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1800&q=88","https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1800&q=88"]},
+{title:"FRESH MARKET CAMPAIGN",category:"social",year:"2026",description:"Art direction · Social campaign",mark:"FM",cover:"https://images.unsplash.com/photo-1546549032-9571cd6b27df?auto=format&fit=crop&w=1400&q=85",gallery:["https://images.unsplash.com/photo-1546549032-9571cd6b27df?auto=format&fit=crop&w=1800&q=88","https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1800&q=88","https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1800&q=88","https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1800&q=88"]},
+{title:"MELON / PACKAGING STUDY",category:"packaging",year:"2026",description:"Packaging · Layout system",mark:"PKG",cover:"https://images.unsplash.com/photo-1551751299-1b51cab2694c?auto=format&fit=crop&w=1400&q=85",gallery:["https://images.unsplash.com/photo-1551751299-1b51cab2694c?auto=format&fit=crop&w=1800&q=88","https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=1800&q=88","https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=1800&q=88","https://images.unsplash.com/photo-1571575173700-afb9492e6a50?auto=format&fit=crop&w=1800&q=88"]},
+{title:"TYPE EXPERIMENT 001",category:"print",year:"2025",description:"Typography · Poster design",mark:"Aa",cover:"https://images.unsplash.com/photo-1509223197845-458d87318791?auto=format&fit=crop&w=1400&q=85",gallery:["https://images.unsplash.com/photo-1509223197845-458d87318791?auto=format&fit=crop&w=1800&q=88","https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=88","https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1800&q=88","https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1800&q=88"]},
+{title:"DIGITAL VISUAL / STUDY",category:"digital",year:"2025",description:"Digital composition · Visual exploration",mark:"DX",cover:"https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1400&q=85",gallery:["https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1800&q=88","https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1800&q=88","https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1800&q=88","https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&w=1800&q=88"]},
+{title:"CAMPAIGN ART DIRECTION",category:"social",year:"2025",description:"Key visual · Campaign system",mark:"AD",cover:"https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=85",gallery:["https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=88","https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1800&q=88","https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1800&q=88","https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=88"]}
+]
 const grid=document.getElementById('projectGrid'),empty=document.getElementById('empty');
-function render(filter){const items=projects.filter(p=>filter==='all'||p.category===filter);grid.innerHTML=items.map((p,i)=>'<article class="project-card reveal"><a class="project-visual" href="'+(p.href||'#')+'">'+(p.cover?'<img loading="lazy" src="'+p.cover+'" alt="'+p.title+'">':'<strong>'+(p.mark||'WORK')+'</strong>')+'</a><div class="project-info"><div><h3>'+p.title+'</h3><p>'+(p.description||p.category)+' · '+(p.year||'')+'</p></div><span class="mono">0'+(i+1)+'</span></div></article>').join('');empty.hidden=items.length>0;observe();}
+function render(filter){const items=projects.map((p,index)=>({...p,index})).filter(p=>filter==='all'||p.category===filter);grid.innerHTML=items.map((p,i)=>'<article class="project-card reveal"><button class="project-visual project-open" type="button" data-project="'+p.index+'" aria-label="Xem dự án '+p.title+'">'+(p.cover?'<img loading="lazy" src="'+p.cover+'" alt="'+p.title+'">':'<strong>'+(p.mark||'WORK')+'</strong>')+'<span class="project-open-label">VIEW PROJECT ↗</span></button><div class="project-info"><div><h3>'+p.title+'</h3><p>'+(p.description||p.category)+' · '+(p.year||'')+'</p></div><span class="mono">0'+(i+1)+'</span></div></article>').join('');empty.hidden=items.length>0;observe();}
 document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render(b.dataset.filter)}));
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.1}):null;
 function observe(){document.querySelectorAll('.reveal:not(.visible)').forEach(e=>{if(io)io.observe(e);else e.classList.add('visible')})}
 render('all');observe();
+
+const modal=document.getElementById('projectModal'),mainImage=document.getElementById('modalMainImage'),thumbs=document.getElementById('modalThumbs');
+let activeProject=0,activeImage=0;
+function showProjectImage(index){const p=projects[activeProject],images=p.gallery&&p.gallery.length?p.gallery:[p.cover];activeImage=(index+images.length)%images.length;mainImage.src=images[activeImage];mainImage.alt=p.title+' — image '+(activeImage+1);document.getElementById('modalCounter').textContent=String(activeImage+1).padStart(2,'0')+' / '+String(images.length).padStart(2,'0');thumbs.innerHTML=images.map((src,i)=>'<button type="button" class="modal-thumb '+(i===activeImage?'active':'')+'" data-image="'+i+'" aria-label="Xem ảnh '+(i+1)+'"><img loading="lazy" src="'+src+'" alt=""></button>').join('');}
+function openProject(index){const p=projects[index];if(!p)return;activeProject=index;document.getElementById('modalTitle').textContent=p.title;document.getElementById('modalCategory').textContent=p.category.toUpperCase()+' / SELECTED WORK';document.getElementById('modalDescription').textContent=p.description||'Project overview and visual applications.';document.getElementById('modalYear').textContent=p.year||'—';showProjectImage(0);modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');document.querySelector('.modal-close').focus();}
+function closeProject(){modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');}
+grid.addEventListener('click',e=>{const btn=e.target.closest('[data-project]');if(btn)openProject(Number(btn.dataset.project));});
+thumbs.addEventListener('click',e=>{const btn=e.target.closest('[data-image]');if(btn)showProjectImage(Number(btn.dataset.image));});
+document.getElementById('modalPrev').addEventListener('click',()=>showProjectImage(activeImage-1));
+document.getElementById('modalNext').addEventListener('click',()=>showProjectImage(activeImage+1));
+modal.querySelectorAll('[data-modal-close]').forEach(el=>el.addEventListener('click',closeProject));
+document.addEventListener('keydown',e=>{if(!modal.classList.contains('is-open'))return;if(e.key==='Escape')closeProject();if(e.key==='ArrowLeft')showProjectImage(activeImage-1);if(e.key==='ArrowRight')showProjectImage(activeImage+1);});
+
 const aura=document.getElementById('cursor-aura'),progress=document.getElementById('reading-progress');
 let tx=innerWidth/2,ty=innerHeight/2,ax=tx,ay=ty;
 window.addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;document.body.style.setProperty('--mx',(e.clientX/innerWidth*100)+'%');document.body.style.setProperty('--my',(e.clientY/innerHeight*100)+'%')},{passive:true});
