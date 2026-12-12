@@ -176,6 +176,26 @@ body.route-page .page-intro{animation:routeReveal .5s ease both}
 .contact-detail:hover b{color:var(--acid)}
 .contact-modal-foot{font:9px "DM Mono";color:#777d69;margin-top:24px;letter-spacing:.08em}
 @media(max-width:650px){.contact-modal{padding:12px;overflow:auto}.contact-modal-panel{grid-template-columns:1fr;max-width:440px;margin:auto}.contact-modal-qr{padding:28px 24px;border-right:0;border-bottom:1px solid #e6ef3828}.contact-qr-frame{width:150px;margin:15px 0 12px}.contact-modal-info{padding:28px 24px}.contact-modal-info h2{font-size:44px}.contact-modal-info>p{margin-bottom:16px}.contact-detail{padding:13px 0}}
+</style>
+<style id="nav-redesign">
+/* RONG DESIGN — SIGNATURE NAVIGATION */
+header{height:82px;background:rgba(8,10,5,.78);backdrop-filter:blur(22px) saturate(145%);border-bottom:1px solid rgba(230,239,56,.16);transition:background .3s,border-color .3s}
+header:after{content:"";position:absolute;left:0;bottom:-1px;width:18%;height:1px;background:var(--acid);box-shadow:0 0 14px var(--acid)}
+.nav{width:min(92%,1440px)}
+.brand{position:relative;display:flex;align-items:center;gap:9px;font-size:22px;letter-spacing:-.09em}
+.brand:before{content:"R";display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--acid);color:var(--acid);font:700 15px "Space Grotesk";letter-spacing:-.08em;transform:rotate(-8deg);box-shadow:3px 3px 0 rgba(230,239,56,.14)}
+.brand span{color:var(--acid)}
+.navlinks{gap:5px;padding:6px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.035);border-radius:4px;letter-spacing:.08em}
+.navlinks a{position:relative;display:flex;align-items:center;gap:7px;padding:11px 13px;opacity:.68;transition:color .25s,background .25s,opacity .25s;white-space:nowrap}
+.navlinks a:not(.cta):before{font:9px "DM Mono";color:var(--acid);opacity:.75;content:"0" counter(navitem);counter-increment:navitem}
+.navlinks{counter-reset:navitem}
+.navlinks a:not(.cta):after{content:"";position:absolute;left:13px;right:13px;bottom:5px;height:1px;background:var(--acid);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.navlinks a:not(.cta):hover,.navlinks a[aria-current="page"]{opacity:1;color:var(--acid);background:rgba(230,239,56,.07)}
+.navlinks a:not(.cta):hover:after,.navlinks a[aria-current="page"]:after{transform:scaleX(1)}
+.navlinks .cta{margin-left:5px;padding:11px 15px;background:var(--acid);color:#101208;border:1px solid var(--acid);font-weight:700;opacity:1;gap:12px;transition:transform .25s,box-shadow .25s}
+.navlinks .cta:hover{color:#101208;transform:translateY(-2px);box-shadow:0 7px 24px rgba(230,239,56,.2)}
+@media(max-width:950px){header{height:72px}.navlinks{gap:1px}.navlinks a{padding:10px 9px;font-size:9px}.navlinks .cta{padding:10px 11px}}
+@media(max-width:620px){header{height:66px}.nav{width:90%}.brand{font-size:20px}.brand:before{width:27px;height:27px}.navlinks{padding:4px}.navlinks a:not(.cta){display:none}.navlinks .cta{margin:0;padding:10px 13px;font-size:10px}}
 </style></head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="/">RONG<span>.</span>DESIGN</a><nav class="navlinks"><a href="/about">GIỚI THIỆU</a><a href="/toolkit">CÔNG CỤ</a><a href="/projects">DỰ ÁN</a><a href="/process">QUY TRÌNH</a><a class="cta" href="/contact">LIÊN HỆ ↗</a></nav></div></header>
