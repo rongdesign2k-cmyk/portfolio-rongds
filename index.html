@@ -36,14 +36,64 @@ header{height:72px;position:fixed;inset:0 0 auto;z-index:30;background:#090a06c9
 @media(max-width:950px){.hero{grid-template-columns:1fr 1fr;min-height:850px}.hero-title{grid-column:1/-1;font-size:12vw}.character-wrap{grid-column:1/-1;grid-row:2/4;width:65%;height:570px;justify-self:center}.card-about{top:30%;width:210px}.card-skills{bottom:12%;width:190px}.tool-grid{grid-template-columns:repeat(3,1fr)}.process-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){.wrap{width:88%}.navlinks{gap:12px}.navlinks a:not(.cta){display:none}.hero{display:flex;flex-direction:column;align-items:stretch;min-height:850px;padding-top:100px;gap:0}.hero-top span:last-child{display:none}.hero-title{font-size:16vw;margin:8vh 0 0;position:relative}.character-wrap{position:absolute;top:26%;left:8%;width:84%;height:510px;min-height:0;opacity:.95}.card-about{top:39%;left:0;width:175px;padding:13px}.card-about p{font-size:10px}.card-skills{right:0;bottom:12%;width:150px;padding:12px}.skill-icon{height:34px;font-size:15px}.badge-float{font-size:8px;padding:7px 9px}.hero-bottom{margin-top:auto;display:block}.hero-bottom p{max-width:260px;font-size:13px}.scroll{display:block;margin-top:16px}.section{padding:72px 0}.section-head{display:block}.about-grid,.contact-grid{grid-template-columns:1fr;gap:25px}.tool-grid{grid-template-columns:repeat(2,1fr)}.process-grid{grid-template-columns:1fr 1fr}.process{min-height:220px;padding:14px}.process h3{font-size:20px}.project-grid{grid-template-columns:1fr}.manifesto{padding:72px 0}.manifesto-grid{grid-template-columns:1fr 1fr}.contact-title{font-size:18vw}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+/* === PREMIUM INTERACTION LAYER === */
+:root{--glass:rgba(22,26,13,.48);--glass-edge:rgba(235,244,95,.24)}
+body{cursor:crosshair}
+body:before{background:radial-gradient(circle at var(--mx,50%) var(--my,36%),#5b641c55 0,transparent 28%),radial-gradient(ellipse at 52% 42%,#3b4014 0%,#171b0b 36%,#090a06 72%)}
+body:after{background-size:58px 58px;opacity:.8;animation:gridmove 24s linear infinite}
+header{background:rgba(8,10,5,.62);backdrop-filter:blur(24px) saturate(150%);border-bottom:1px solid #e6ef382b}
+.hero{isolation:isolate}
+.hero:before{content:"";position:absolute;inset:100px 0 30px;pointer-events:none;background:radial-gradient(ellipse at 55% 48%,#d8e83b12,transparent 55%);z-index:-1}
+.hero-title{text-shadow:0 10px 45px #0008}
+.character-wrap{filter:drop-shadow(0 35px 45px #0008);transform-style:preserve-3d}
+.avatar{animation:avatarFloat 5s ease-in-out infinite,avatarTurn 12s ease-in-out infinite}
+@keyframes avatarTurn{0%,100%{rotate:0deg}50%{rotate:1.3deg}}
+.hero-card,.tool,.process{background:linear-gradient(135deg,rgba(255,255,255,.105),rgba(255,255,255,.025) 45%,rgba(230,239,56,.035)),rgba(14,17,8,.56);backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);border:1px solid rgba(235,244,95,.2);box-shadow:inset 0 1px 0 #ffffff18,0 22px 60px #0005;transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s}
+.hero-card{border-radius:18px}
+.hero-card:after,.tool:after,.process:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,transparent 20%,#fff1 42%,transparent 62%);transform:translateX(-130%);transition:transform .8s}
+.hero-card:hover:after,.tool:hover:after,.process:hover:after{transform:translateX(130%)}
+.hero-card:hover,.tool:hover,.process:hover{border-color:#e6ef3890;box-shadow:inset 0 1px 0 #ffffff25,0 28px 70px #0008}
+.skill-icon,.app{border:1px solid #ffffff24;box-shadow:inset 0 1px 0 #ffffff28,0 8px 20px #0007}
+.section{position:relative}
+.section-head h2{background:linear-gradient(110deg,#fff 15%,#e6ef38 85%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.tool{border-radius:16px;position:relative;overflow:hidden}
+.process{border-radius:18px}
+.project-grid{perspective:1200px}
+.project-card{min-width:0;transform-style:preserve-3d}
+.project-visual{position:relative;display:block;border-radius:17px;overflow:hidden;background:#20250d;box-shadow:0 20px 55px #0006;transform:translateZ(0)}
+.project-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#050702a8);pointer-events:none}
+.project-visual img{display:block;filter:saturate(.86);transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .6s}
+.project-card:hover .project-visual img{transform:scale(1.075);filter:saturate(1.12)}
+.project-info{align-items:center}
+.project-info h3{transition:color .25s}
+.project-card:hover .project-info h3{color:var(--acid)}
+.project-info>span{color:var(--acid)}
+.filters{position:sticky;top:84px;z-index:8;padding:12px 0;background:linear-gradient(180deg,#090a06ed,#090a06b8,transparent);backdrop-filter:blur(8px)}
+.filter{border-radius:99px;transition:.25s}
+.filter.active{box-shadow:0 0 25px #e6ef3838}
+.empty{border-radius:18px;background:rgba(255,255,255,.025);backdrop-filter:blur(12px)}
+.manifesto{position:relative;overflow:hidden}
+.manifesto:after{content:"✳";position:absolute;font:500 400px/1 "Space Grotesk";right:-50px;top:-120px;color:#1012080c;animation:slowspin 45s linear infinite;pointer-events:none}
+@keyframes slowspin{to{transform:rotate(360deg)}}
+.contact-list div{transition:padding .25s,color .25s}.contact-list div:hover{padding-left:12px;color:var(--acid)}
+#reading-progress{position:fixed;z-index:60;top:0;left:0;height:2px;width:0;background:var(--acid);box-shadow:0 0 14px var(--acid)}
+#cursor-aura{position:fixed;z-index:50;width:260px;height:260px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#e6ef3815,transparent 68%);transform:translate(-50%,-50%);mix-blend-mode:screen}
+.hero-orbit{position:absolute;width:420px;height:420px;left:50%;top:49%;border:1px solid #e6ef3826;border-radius:50%;transform:translate(-50%,-50%) rotate(-18deg);pointer-events:none}
+.hero-orbit:before,.hero-orbit:after{content:"";position:absolute;border:1px solid #e6ef3820;border-radius:50%;inset:28px;transform:rotate(55deg) scaleX(.55)}
+.hero-orbit:after{inset:68px;transform:rotate(-35deg) scaleX(.65)}
+@media(max-width:620px){body{cursor:auto}#cursor-aura{display:none}.filters{position:relative;top:auto;background:none;backdrop-filter:none}.hero-orbit{width:280px;height:280px;top:47%}.hero-card,.tool,.process{backdrop-filter:blur(14px)}}
+@media(prefers-reduced-motion:reduce){#cursor-aura{display:none}}
+
 </style></head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="#top">RONG<span>.</span>DESIGN</a><nav class="navlinks"><a href="#about">ABOUT</a><a href="#tools">TOOLKIT</a><a href="#works">WORKS</a><a href="#process">PROCESS</a><a class="cta" href="#contact">LET'S TALK ↗</a></nav></div></header>
+<div id="reading-progress"></div><div id="cursor-aura"></div>
 <main id="top">
 <section class="hero wrap">
 <div class="hero-top mono"><span>INDEPENDENT GRAPHIC DESIGNER / 2026</span><span>VISUAL THINKING · DIGITAL CRAFT</span></div>
 <h1 class="hero-title"><span>ABOUT</span><span class="outline">THE CREATIVE</span><span class="lime">MIND.</span></h1>
-<div class="character-wrap" aria-label="Stylized 3D-inspired designer character"><div class="character-glow"></div><div class="avatar"><div class="body-shape"></div><div class="shirt"></div><div class="neck"></div><div class="head"><div class="ear left"></div><div class="ear right"></div><div class="hair-cap"></div><div class="hair-side left"></div><div class="hair-side right"></div><div class="brow left"></div><div class="brow right"></div><div class="eye left"></div><div class="eye right"></div><div class="nose"></div><div class="glasses"><div class="lens"></div><div class="bridge"></div><div class="lens"></div></div><div class="smile"></div><div class="chin-light"></div></div></div><span class="badge-float one">IDEA GENERATOR ↗</span><span class="badge-float two">PEN TOOL / CREATIVE MODE</span></div>
+<div class="hero-orbit"></div><div class="character-wrap" aria-label="Stylized 3D-inspired designer character"><div class="character-glow"></div><div class="avatar"><div class="body-shape"></div><div class="shirt"></div><div class="neck"></div><div class="head"><div class="ear left"></div><div class="ear right"></div><div class="hair-cap"></div><div class="hair-side left"></div><div class="hair-side right"></div><div class="brow left"></div><div class="brow right"></div><div class="eye left"></div><div class="eye right"></div><div class="nose"></div><div class="glasses"><div class="lens"></div><div class="bridge"></div><div class="lens"></div></div><div class="smile"></div><div class="chin-light"></div></div></div><span class="badge-float one">IDEA GENERATOR ↗</span><span class="badge-float two">PEN TOOL / CREATIVE MODE</span></div>
 <aside class="hero-card card-about"><h3>HELLO, I'M RONG.</h3><p>Graphic designer với niềm yêu thích typography, hình ảnh và những hệ thống thị giác có cá tính. Tôi thích tìm ý tưởng phía sau mỗi thiết kế.</p></aside>
 <aside class="hero-card card-skills"><h3>CREATIVE TOOLKIT</h3><div class="skill-icons"><div class="skill-icon ai">Ai</div><div class="skill-icon ps">Ps</div><div class="skill-icon id">Id</div><div class="skill-icon ae">Ae</div><div class="skill-icon pr">Pr</div><div class="skill-icon fig">F</div></div></aside>
 <div class="hero-bottom"><p>Design is not decoration. It's the art of turning <strong>ideas into visual experiences.</strong></p><a class="scroll" href="#about">SCROLL TO EXPLORE ↓</a></div>
@@ -57,12 +107,26 @@ header{height:72px;position:fixed;inset:0 0 auto;z-index:30;background:#090a06c9
 </main><footer class="wrap"><span>© 2026 RONG DESIGN</span><span>DESIGNED WITH INTENTION.</span><a href="#top">BACK TO TOP ↑</a></footer>
 <script>
 (function(){
-const projects=[];
+const projects=[
+{title:"KIEUFARM / BRAND SYSTEM",category:"branding",year:"2026",description:"Visual identity · Brand communication",mark:"K",cover:"https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1400&q=85"},
+{title:"FRESH MARKET CAMPAIGN",category:"social",year:"2026",description:"Art direction · Social campaign",mark:"FM",cover:"https://images.unsplash.com/photo-1546549032-9571cd6b27df?auto=format&fit=crop&w=1400&q=85"},
+{title:"MELON / PACKAGING STUDY",category:"packaging",year:"2026",description:"Packaging · Layout system",mark:"PKG",cover:"https://images.unsplash.com/photo-1551751299-1b51cab2694c?auto=format&fit=crop&w=1400&q=85"},
+{title:"TYPE EXPERIMENT 001",category:"print",year:"2025",description:"Typography · Poster design",mark:"Aa",cover:"https://images.unsplash.com/photo-1509223197845-458d87318791?auto=format&fit=crop&w=1400&q=85"},
+{title:"DIGITAL VISUAL / STUDY",category:"digital",year:"2025",description:"Digital composition · Visual exploration",mark:"DX",cover:"https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1400&q=85"},
+{title:"CAMPAIGN ART DIRECTION",category:"social",year:"2025",description:"Key visual · Campaign system",mark:"AD",cover:"https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=85"}
+];
 const grid=document.getElementById('projectGrid'),empty=document.getElementById('empty');
 function render(filter){const items=projects.filter(p=>filter==='all'||p.category===filter);grid.innerHTML=items.map((p,i)=>'<article class="project-card reveal"><a class="project-visual" href="'+(p.href||'#')+'">'+(p.cover?'<img loading="lazy" src="'+p.cover+'" alt="'+p.title+'">':'<strong>'+(p.mark||'WORK')+'</strong>')+'</a><div class="project-info"><div><h3>'+p.title+'</h3><p>'+(p.description||p.category)+' · '+(p.year||'')+'</p></div><span class="mono">0'+(i+1)+'</span></div></article>').join('');empty.hidden=items.length>0;observe();}
 document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render(b.dataset.filter)}));
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.1}):null;
 function observe(){document.querySelectorAll('.reveal:not(.visible)').forEach(e=>{if(io)io.observe(e);else e.classList.add('visible')})}
 render('all');observe();
+const aura=document.getElementById('cursor-aura'),progress=document.getElementById('reading-progress');
+let tx=innerWidth/2,ty=innerHeight/2,ax=tx,ay=ty;
+window.addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;document.body.style.setProperty('--mx',(e.clientX/innerWidth*100)+'%');document.body.style.setProperty('--my',(e.clientY/innerHeight*100)+'%')},{passive:true});
+(function cursorLoop(){ax+=(tx-ax)*.12;ay+=(ty-ay)*.12;if(aura)aura.style.left=ax+'px',aura.style.top=ay+'px';requestAnimationFrame(cursorLoop)})();
+window.addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%'},{passive:true});
+document.querySelectorAll('.tool,.process,.hero-card').forEach(el=>{el.addEventListener('pointermove',e=>{if(innerWidth<700)return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform='perspective(800px) rotateX('+(-y*5)+'deg) rotateY('+(x*6)+'deg) translateY(-4px)'});el.addEventListener('pointerleave',()=>el.style.transform='')});
+document.querySelectorAll('.project-card').forEach(el=>{el.addEventListener('pointermove',e=>{if(innerWidth<700)return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform='perspective(1000px) rotateX('+(-y*2)+'deg) rotateY('+(x*2)+'deg)'});el.addEventListener('pointerleave',()=>el.style.transform='')});
 })();
 </script></body></html>
