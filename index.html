@@ -117,6 +117,34 @@ header{background:rgba(8,10,5,.62);backdrop-filter:blur(24px) saturate(150%);bor
 body.modal-open{overflow:hidden}
 @media(max-width:760px){.project-modal{padding:10px}.project-modal-panel{max-height:94vh;padding:18px;border-radius:16px}.modal-layout{grid-template-columns:1fr;gap:18px}.modal-details{padding:0}.modal-details h2{font-size:34px;margin:10px 0}.modal-details p{margin:5px 0}.modal-meta{margin-top:10px}.modal-hint{padding-top:12px}.modal-main-image{aspect-ratio:4/3}.modal-thumbs{gap:6px}.modal-topline{font-size:8px}.modal-close{right:14px;top:12px;width:36px;height:36px}}
 
+
+/* === RONG / 3D CREATIVE CHARACTER + PHOTOSHOP TOOL ORBIT === */
+.character-wrap{width:min(100%,650px);height:min(76vh,730px);min-height:500px;filter:drop-shadow(0 38px 50px #000b)}
+.character-glow{inset:24% 8% 0;background:radial-gradient(ellipse,#d7ed3970 0%,#a6ba2928 42%,transparent 72%);filter:blur(72px)}
+.avatar{animation:avatarFloat 5.8s ease-in-out infinite,avatarTurn 13s ease-in-out infinite;transform-style:preserve-3d}
+.head{border-radius:43% 47% 40% 42% / 36% 38% 57% 58%;background:radial-gradient(ellipse at 32% 23%,#ffd7b8 0%,#e6b18e 28%,#bd8064 66%,#704334 100%);box-shadow:inset 12px 7px 20px #fff5,inset -17px -12px 24px #4b251f99,0 22px 35px #0008;transform:rotate(-3deg) translateZ(24px)}
+.hair-cap{top:-10%;height:39%;border-radius:58% 42% 26% 22%;background:repeating-linear-gradient(112deg,#11120f 0 5px,#383a31 6px 9px,#171713 10px 15px);box-shadow:inset 0 9px 12px #aaa17b66,0 8px 14px #0009}
+.hair-side{background:repeating-linear-gradient(90deg,#11120f 0 4px,#514638 5px 8px,#211d18 9px 13px)}
+.glasses{top:43%;height:17%;transform:rotate(-2deg);filter:drop-shadow(0 5px 5px #0008)}
+.lens{border:4px solid #171c1d;border-radius:10px 10px 20px 20px;background:linear-gradient(135deg,#b3f2f566,#0a2338c9 60%,#07111e);box-shadow:inset 0 0 15px #c8f5ff55,0 0 0 1px #d7f7ff44}
+.body-shape{width:88%;left:6%;height:51%;bottom:-3%;border-radius:42% 42% 5% 5%;background:linear-gradient(110deg,#11150e 0%,#29321d 25%,#68733a 48%,#252e18 73%,#0b100a 100%);box-shadow:inset 16px 0 24px #ffffff20,inset -22px 0 32px #000b,0 -5px 35px #cce53b20;clip-path:polygon(22% 0,78% 0,100% 100%,0 100%)}
+.shirt{left:27%;width:46%;height:32%;background:linear-gradient(100deg,#151c12,#384629 48%,#11180e);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);border-top:2px solid #d8e64b66}
+.neck{background:linear-gradient(90deg,#80503e,#e0aa88 43%,#965d49);box-shadow:inset -8px 0 12px #49251f88}
+.badge-float{display:none}
+.ps-tool-orbit{position:absolute;inset:-2% -8% 0;z-index:12;pointer-events:none;transform-style:preserve-3d}
+.ps-tool{position:absolute;width:54px;height:54px;display:grid;place-items:center;border-radius:15px;color:#d9e9f5;font:500 27px/1 "SF Pro Display",Manrope,sans-serif;background:linear-gradient(145deg,#303c49 0%,#101820 48%,#080d13 100%);border:1px solid #9dc9e755;box-shadow:inset 0 1px 1px #ffffff45,inset 0 -8px 14px #0008,0 12px 24px #0009,0 0 22px #31a8ff16;text-shadow:0 1px 8px #7bd4ff55;animation:toolFloat 5s ease-in-out infinite;backdrop-filter:blur(12px)}
+.ps-tool:before{content:"";position:absolute;inset:5px;border-radius:10px;border:1px solid #ffffff0d;pointer-events:none}
+.ps-tool span{position:relative;z-index:1}
+.ps-tool.t-type{font:700 27px Georgia,serif}
+.ps-tool.t-move{color:#d8edff}.ps-tool.t-brush,.ps-tool.t-pen{color:#9edcff}.ps-tool.t-gradient{color:#b7d7ff}
+.t-move{left:6%;top:28%;animation-delay:-.4s}.t-marquee{left:20%;top:9%;animation-delay:-1.2s}.t-lasso{left:44%;top:2%;animation-delay:-2s}.t-crop{right:20%;top:9%;animation-delay:-.8s}.t-brush{right:5%;top:30%;animation-delay:-1.8s}.t-eraser{right:0;top:55%;animation-delay:-2.4s}.t-type{right:12%;bottom:17%;animation-delay:-.6s}.t-pen{right:35%;bottom:4%;animation-delay:-1.5s}.t-gradient{left:34%;bottom:2%;animation-delay:-2.2s}.t-zoom{left:12%;bottom:15%;animation-delay:-.9s}.t-hand{left:0;top:57%;animation-delay:-1.7s}.t-eyedropper{left:1%;top:42%;animation-delay:-2.7s}
+@keyframes toolFloat{0%,100%{transform:translate3d(0,0,16px) rotate(-7deg)}50%{transform:translate3d(0,-13px,36px) rotate(5deg)}}
+.card-skills .skill-icon{border-radius:12px;background:linear-gradient(145deg,#303d4b,#0a1420);border:1px solid #9bc7e45c;color:#31a8ff;box-shadow:inset 0 1px 0 #ffffff40,0 8px 18px #0009}
+.card-skills .skill-icon.ai{color:#ff9a00}.card-skills .skill-icon.id{color:#ff5ca8}.card-skills .skill-icon.ae{color:#c6a4ff}.card-skills .skill-icon.pr{color:#b7a4ff}
+@media(max-width:950px){.character-wrap{width:72%;height:590px}.ps-tool{width:46px;height:46px;font-size:23px}.ps-tool-orbit{inset:0 -13% 0}}
+@media(max-width:620px){.character-wrap{width:88%;height:510px;left:6%;top:27%;min-height:0}.ps-tool{width:37px;height:37px;border-radius:11px;font-size:19px}.ps-tool:before{inset:3px}.ps-tool-orbit{inset:0 -5% 0}.t-move{left:0;top:30%}.t-marquee{left:15%;top:10%}.t-lasso{left:42%;top:4%}.t-crop{right:15%;top:10%}.t-brush{right:0;top:31%}.t-eraser{right:-2%;top:53%}.t-type{right:8%;bottom:15%}.t-pen{right:34%;bottom:2%}.t-gradient{left:32%;bottom:0}.t-zoom{left:8%;bottom:14%}.t-hand{left:-2%;top:55%}.t-eyedropper{left:-1%;top:43%}}
+@media(prefers-reduced-motion:reduce){.ps-tool{animation:none}}
+
 </style></head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="#top">RONG<span>.</span>DESIGN</a><nav class="navlinks"><a href="#about">ABOUT</a><a href="#tools">TOOLKIT</a><a href="#works">WORKS</a><a href="#process">PROCESS</a><a class="cta" href="#contact">LET'S TALK ↗</a></nav></div></header>
@@ -125,7 +153,20 @@ body.modal-open{overflow:hidden}
 <section class="hero wrap">
 <div class="hero-top mono"><span>INDEPENDENT GRAPHIC DESIGNER / 2026</span><span>VISUAL THINKING · DIGITAL CRAFT</span></div>
 <h1 class="hero-title"><span>ABOUT</span><span class="outline">THE CREATIVE</span><span class="lime">MIND.</span></h1>
-<div class="hero-orbit"></div><div class="character-wrap" aria-label="Stylized 3D-inspired designer character"><div class="character-glow"></div><div class="avatar"><div class="body-shape"></div><div class="shirt"></div><div class="neck"></div><div class="head"><div class="ear left"></div><div class="ear right"></div><div class="hair-cap"></div><div class="hair-side left"></div><div class="hair-side right"></div><div class="brow left"></div><div class="brow right"></div><div class="eye left"></div><div class="eye right"></div><div class="nose"></div><div class="glasses"><div class="lens"></div><div class="bridge"></div><div class="lens"></div></div><div class="smile"></div><div class="chin-light"></div></div></div><span class="badge-float one">IDEA GENERATOR ↗</span><span class="badge-float two">PEN TOOL / CREATIVE MODE</span></div>
+<div class="hero-orbit"></div><div class="character-wrap" aria-label="Stylized 3D-inspired designer character"><div class="character-glow"></div><div class="avatar"><div class="body-shape"></div><div class="shirt"></div><div class="neck"></div><div class="head"><div class="ear left"></div><div class="ear right"></div><div class="hair-cap"></div><div class="hair-side left"></div><div class="hair-side right"></div><div class="brow left"></div><div class="brow right"></div><div class="eye left"></div><div class="eye right"></div><div class="nose"></div><div class="glasses"><div class="lens"></div><div class="bridge"></div><div class="lens"></div></div><div class="smile"></div><div class="chin-light"></div></div></div><div class="ps-tool-orbit" aria-label="Photoshop tools floating around the character">
+<div class="ps-tool t-move" title="Move Tool"><span>✥</span></div>
+<div class="ps-tool t-marquee" title="Marquee Tool"><span>▧</span></div>
+<div class="ps-tool t-lasso" title="Lasso Tool"><span>⌁</span></div>
+<div class="ps-tool t-crop" title="Crop Tool"><span>⌗</span></div>
+<div class="ps-tool t-brush" title="Brush Tool"><span>✎</span></div>
+<div class="ps-tool t-eraser" title="Eraser Tool"><span>◩</span></div>
+<div class="ps-tool t-type" title="Type Tool"><span>T</span></div>
+<div class="ps-tool t-pen" title="Pen Tool"><span>✒</span></div>
+<div class="ps-tool t-gradient" title="Gradient Tool"><span>◒</span></div>
+<div class="ps-tool t-zoom" title="Zoom Tool"><span>⌕</span></div>
+<div class="ps-tool t-hand" title="Hand Tool"><span>✋</span></div>
+<div class="ps-tool t-eyedropper" title="Eyedropper Tool"><span>◉</span></div>
+</div></div>
 <aside class="hero-card card-about"><h3>HELLO, I'M RONG.</h3><p>Graphic designer với niềm yêu thích typography, hình ảnh và những hệ thống thị giác có cá tính. Tôi thích tìm ý tưởng phía sau mỗi thiết kế.</p></aside>
 <aside class="hero-card card-skills"><h3>CREATIVE TOOLKIT</h3><div class="skill-icons"><div class="skill-icon ai">Ai</div><div class="skill-icon ps">Ps</div><div class="skill-icon id">Id</div><div class="skill-icon ae">Ae</div><div class="skill-icon pr">Pr</div><div class="skill-icon fig">F</div></div></aside>
 <div class="hero-bottom"><p>Design is not decoration. It's the art of turning <strong>ideas into visual experiences.</strong></p><a class="scroll" href="#about">SCROLL TO EXPLORE ↓</a></div>
