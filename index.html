@@ -466,7 +466,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeContactModal();
 (function(){
 const button=document.getElementById('themeToggle');if(!button)return;
 const root=document.body;let saved=null;try{saved=localStorage.getItem('rong-design-theme')}catch(e){}
-const initial=saved==='day'||saved==='night'?saved:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'day':'night');
+const initial=saved==='day'||saved==='night'?saved:'night';
 function setTheme(theme,animate){root.dataset.theme=theme;const day=theme==='day';button.setAttribute('aria-pressed',String(day));button.setAttribute('aria-label',day?'Chuyển sang giao diện ban đêm':'Chuyển sang giao diện ban ngày');if(animate){button.classList.remove('theme-burst');void button.offsetWidth;button.classList.add('theme-burst');}try{localStorage.setItem('rong-design-theme',theme)}catch(e){}}
 setTheme(initial,false);button.addEventListener('click',()=>setTheme(root.dataset.theme==='day'?'night':'day',true));
 })();
