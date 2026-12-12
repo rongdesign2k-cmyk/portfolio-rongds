@@ -136,9 +136,23 @@ body.modal-open{overflow:hidden}
 @media(max-width:620px){.ps-tool-orbit{inset:0 -2% 0}.ps-tool{font-size:26px}.ps-tool.t-type{font-size:31px}.t-move{left:3%;top:30%}.t-brush{right:3%;top:32%}.t-type{right:9%;bottom:15%}.t-pen{left:29%;bottom:4%}.t-crop{left:16%;top:10%}}
 @media(prefers-reduced-motion:reduce){.ps-tool{animation:none}}
 
+
+/* MULTI-PAGE ROUTING */
+.page-intro{width:min(1180px,90%);margin:0 auto;padding:92px 0 42px;position:relative;overflow:hidden}
+.page-intro:after{content:"";position:absolute;width:320px;height:2px;right:0;bottom:28px;background:linear-gradient(90deg,transparent,var(--acid));opacity:.7}
+.page-intro .mono{color:var(--acid);font:10px "DM Mono";letter-spacing:.16em}
+.page-intro h1{font:700 clamp(52px,9vw,112px)/.9 "Space Grotesk";letter-spacing:-.085em;margin:18px 0 14px;text-transform:uppercase}
+.page-intro p{max-width:520px;color:var(--muted);margin:0;font-size:14px}
+body.route-page main>.hero,body.route-page main>.manifesto{display:none!important}
+body.route-page main>.section{display:none}
+body.route-page main>.section.route-active{display:block;animation:routeReveal .55s cubic-bezier(.2,.7,.2,1) both}
+body.route-page .page-intro{animation:routeReveal .5s ease both}
+@keyframes routeReveal{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.navlinks a[aria-current="page"]{color:var(--acid)}
+@media(max-width:620px){.page-intro{padding:76px 0 30px}.page-intro h1{font-size:16vw}.page-intro:after{bottom:15px}}
 </style></head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="#top">RONG<span>.</span>DESIGN</a><nav class="navlinks"><a href="#about">ABOUT</a><a href="#tools">TOOLKIT</a><a href="#works">WORKS</a><a href="#process">PROCESS</a><a class="cta" href="#contact">LET'S TALK ↗</a></nav></div></header>
+<header><div class="wrap nav"><a class="brand" href="/">RONG<span>.</span>DESIGN</a><nav class="navlinks"><a href="/about">ABOUT</a><a href="/toolkit">TOOLKIT</a><a href="/projects">PROJECTS</a><a href="/process">PROCESS</a><a class="cta" href="/contact">LET'S TALK ↗</a></nav></div></header>
 <div id="reading-progress"></div><div id="cursor-aura"></div>
 <main id="top">
 <section class="hero wrap">
@@ -199,5 +213,41 @@ window.addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;document.bod
 window.addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%'},{passive:true});
 document.querySelectorAll('.tool,.process,.hero-card').forEach(el=>{el.addEventListener('pointermove',e=>{if(innerWidth<700)return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform='perspective(800px) rotateX('+(-y*5)+'deg) rotateY('+(x*6)+'deg) translateY(-4px)'});el.addEventListener('pointerleave',()=>el.style.transform='')});
 document.querySelectorAll('.project-card').forEach(el=>{el.addEventListener('pointermove',e=>{if(innerWidth<700)return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform='perspective(1000px) rotateX('+(-y*2)+'deg) rotateY('+(x*2)+'deg)'});el.addEventListener('pointerleave',()=>el.style.transform='')});
+})();
+</script>
+<script>
+(function(){
+const pages={
+"/":{title:"HOME",label:"INDEPENDENT GRAPHIC DESIGNER / 2026",desc:"Visual thinking · Digital craft",section:null},
+"/about":{title:"ABOUT",label:"THE PERSON BEHIND THE PIXELS",desc:"Tư duy, góc nhìn và câu chuyện phía sau mỗi sản phẩm thiết kế.",section:"about"},
+"/toolkit":{title:"TOOLKIT",label:"TOOLS OF THE TRADE",desc:"Những công cụ và kỹ năng tạo nên quy trình sáng tạo.",section:"tools"},
+"/projects":{title:"SELECTED PROJECTS",label:"A COLLECTION OF VISUAL WORK",desc:"Khám phá các dự án thiết kế, hình ảnh và hệ thống nhận diện.",section:"works"},
+"/process":{title:"PROCESS",label:"FROM IDEA TO VISUAL",desc:"Cách một ý tưởng được nghiên cứu, phát triển và hoàn thiện thành sản phẩm.",section:"process"},
+"/contact":{title:"LET'S TALK",label:"HAVE A PROJECT IN MIND?",desc:"Kết nối để cùng trao đổi về dự án hoặc cơ hội hợp tác.",section:"contact"}
+};
+function routePath(){const p=location.pathname.replace(/\/+$/,"")||"/";return pages[p]?p:"/";}
+function render(path,push){
+const page=pages[path]||pages["/"];
+if(push&&location.pathname!==path)history.pushState({path}, "",path);
+document.body.classList.toggle("route-page",path!=="/");
+document.querySelectorAll("main>.section").forEach(s=>s.classList.toggle("route-active",!!page.section&&s.id===page.section));
+let intro=document.getElementById("page-intro");
+if(path==="/"){if(intro)intro.remove();}
+else{
+if(!intro){intro=document.createElement("div");intro.id="page-intro";intro.className="page-intro";document.querySelector("main").prepend(intro);}
+intro.innerHTML='<div class="mono">'+page.label+'</div><h1>'+page.title+'</h1><p>'+page.desc+'</p>';
+}
+document.querySelectorAll(".navlinks a").forEach(a=>{const active=a.getAttribute("href")===path;if(active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+document.title="RONG DESIGN — "+page.title;
+window.scrollTo({top:0,behavior:"instant"});
+}
+document.addEventListener("click",e=>{
+const a=e.target.closest('a[href^="/"]');
+if(!a||a.target==="_blank"||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+const href=a.getAttribute("href");if(!pages[href])return;
+e.preventDefault();render(href,true);
+});
+window.addEventListener("popstate",()=>render(routePath(),false));
+render(routePath(),false);
 })();
 </script></body></html>
