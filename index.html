@@ -150,6 +150,32 @@ body.route-page .page-intro{animation:routeReveal .5s ease both}
 @keyframes routeReveal{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 .navlinks a[aria-current="page"]{color:var(--acid)}
 @media(max-width:620px){.page-intro{padding:76px 0 30px}.page-intro h1{font-size:16vw}.page-intro:after{bottom:15px}}
+</style>
+<style>
+/* CONTACT POPUP */
+.contact-modal{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:24px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.contact-modal.open{opacity:1;visibility:visible}
+.contact-modal-backdrop{position:absolute;inset:0;background:rgba(4,6,3,.82);backdrop-filter:blur(14px)}
+.contact-modal-panel{position:relative;width:min(900px,100%);display:grid;grid-template-columns:.9fr 1.1fr;background:#11150d;border:1px solid #e6ef3840;box-shadow:0 30px 100px #000b;overflow:hidden;transform:translateY(22px) scale(.98);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.contact-modal.open .contact-modal-panel{transform:none}
+.contact-modal-qr{padding:42px;background:linear-gradient(145deg,#202714,#11150d);display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:1px solid #e6ef3828;text-align:center}
+.contact-modal-kicker{font:10px "DM Mono";letter-spacing:.14em;color:var(--acid);text-transform:uppercase}
+.contact-qr-frame{width:min(230px,100%);aspect-ratio:1;background:#f3f4e9;padding:12px;margin:24px 0 18px;display:grid;place-items:center}
+.contact-qr-placeholder{width:100%;height:100%;border:1px dashed #72765f;color:#343a2b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font:10px "DM Mono"}
+.contact-qr-placeholder strong{font-size:42px;font-weight:400}
+.contact-modal-qr p{font-size:12px;color:#a9ad9a;line-height:1.6;max-width:240px;margin:0}
+.contact-modal-info{padding:42px;position:relative}
+.contact-modal-close{position:absolute;right:20px;top:16px;border:1px solid #ffffff35;background:transparent;color:#f4f5e9;width:38px;height:38px;font-size:24px;cursor:pointer;transition:.2s}
+.contact-modal-close:hover{background:var(--acid);color:#111;border-color:var(--acid)}
+.contact-modal-info h2{font:700 clamp(38px,6vw,64px)/.92 "Space Grotesk";letter-spacing:-.08em;margin:18px 0 12px}
+.contact-modal-info>p{color:#a9ad9a;font-size:13px;line-height:1.7;margin:0 0 28px}
+.contact-details{display:grid;gap:0}
+.contact-detail{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 0;border-bottom:1px solid #ffffff20;color:#f4f5e9;text-decoration:none}
+.contact-detail span{font:10px "DM Mono";color:#a9ad9a;letter-spacing:.08em}
+.contact-detail b{font-size:14px;text-align:right}
+.contact-detail:hover b{color:var(--acid)}
+.contact-modal-foot{font:9px "DM Mono";color:#777d69;margin-top:24px;letter-spacing:.08em}
+@media(max-width:650px){.contact-modal{padding:12px;overflow:auto}.contact-modal-panel{grid-template-columns:1fr;max-width:440px;margin:auto}.contact-modal-qr{padding:28px 24px;border-right:0;border-bottom:1px solid #e6ef3828}.contact-qr-frame{width:150px;margin:15px 0 12px}.contact-modal-info{padding:28px 24px}.contact-modal-info h2{font-size:44px}.contact-modal-info>p{margin-bottom:16px}.contact-detail{padding:13px 0}}
 </style></head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="/">RONG<span>.</span>DESIGN</a><nav class="navlinks"><a href="/about">GIỚI THIỆU</a><a href="/toolkit">CÔNG CỤ</a><a href="/projects">DỰ ÁN</a><a href="/process">QUY TRÌNH</a><a class="cta" href="/contact">LIÊN HỆ ↗</a></nav></div></header>
@@ -176,6 +202,30 @@ body.route-page .page-intro{animation:routeReveal .5s ease both}
 <section class="manifesto"><div class="wrap"><span class="eyebrow">05 / QUAN ĐIỂM THIẾT KẾ</span><h2>Một thiết kế tốt<br>bắt đầu từ một câu hỏi đúng.</h2><div class="manifesto-grid"><div><b>Tò mò</b><p>Luôn đặt câu hỏi trước khi chọn lời giải thị giác.</p></div><div><b>Rõ ràng</b><p>Đẹp cần đi cùng khả năng truyền tải rõ ràng.</p></div><div><b>Nhất quán</b><p>Một hệ thống tốt cần có tiếng nói nhất quán.</p></div><div><b>Tỉ mỉ</b><p>Chăm chút chi tiết để ý tưởng được thể hiện trọn vẹn.</p></div></div></div></section>
 <section class="section" id="contact"><div class="wrap"><div class="contact-grid"><div><span class="eyebrow">06 / KẾT NỐI</span><h2 class="contact-title">Bạn có<br>một <span>ý tưởng hay?</span></h2></div><div class="contact-list"><div>THƯ ĐIỆN TỬ <span>ADD YOUR THƯ ĐIỆN TỬ</span></div><div>HỒ SƠ BEHANCE <span>THÊM ĐƯỜNG DẪN HỒ SƠ</span></div><div>HỒ SƠ LINKEDIN <span>THÊM ĐƯỜNG DẪN HỒ SƠ</span></div><div>FACEBOOK <span>THÊM ĐƯỜNG DẪN HỒ SƠ</span></div></div></div></div></section>
 </main><footer class="wrap"><span>© 2026 RONG DESIGN</span><span>THIẾT KẾ BẰNG SỰ CHỦ ĐÍCH.</span><a href="#top">LÊN ĐẦU TRANG ↑</a></footer>
+
+<div class="contact-modal" id="contactModal" aria-hidden="true">
+ <div class="contact-modal-backdrop" data-contact-close></div>
+ <section class="contact-modal-panel" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+  <div class="contact-modal-qr">
+   <span class="contact-modal-kicker">SCAN TO CONNECT / 01</span>
+   <div class="contact-qr-frame"><div class="contact-qr-placeholder"><strong>⌗</strong><b>QR CODE</b><span>CHỜ ẢNH QR CỦA ANH</span></div></div>
+   <p>Quét mã để kết nối nhanh qua Zalo hoặc xem thông tin liên hệ.</p>
+  </div>
+  <div class="contact-modal-info">
+   <button class="contact-modal-close" type="button" aria-label="Đóng" data-contact-close>×</button>
+   <span class="contact-modal-kicker">RONG DESIGN / LET'S CONNECT</span>
+   <h2 id="contactModalTitle">CÙNG TẠO<br><span style="color:var(--acid)">ĐIỀU HAY.</span></h2>
+   <p>Anh/chị có dự án hoặc ý tưởng cần trao đổi? Hãy liên hệ với tôi qua các kênh bên dưới.</p>
+   <div class="contact-details">
+    <div class="contact-detail"><span>EMAIL</span><b>Đang cập nhật</b></div>
+    <div class="contact-detail"><span>BEHANCE</span><b>Đang cập nhật</b></div>
+    <div class="contact-detail"><span>LINKEDIN</span><b>Đang cập nhật</b></div>
+    <div class="contact-detail"><span>FACEBOOK</span><b>Đang cập nhật</b></div>
+   </div>
+   <div class="contact-modal-foot">PHẢN HỒI TRONG THỜI GIAN SỚM NHẤT ↗</div>
+  </div>
+ </section>
+</div>
 <div class="project-modal" id="projectModal" aria-hidden="true"><div class="project-modal-backdrop" data-modal-close></div><section class="project-modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" type="button" aria-label="Đóng" data-modal-close>×</button><div class="modal-topline mono"><span>LƯU TRỮ DỰ ÁN / RONG DESIGN</span><span id="modalCounter">01 / 04</span></div><div class="modal-layout"><div class="modal-gallery"><div class="modal-main-image"><img id="modalMainImage" src="" alt=""><button class="modal-arrow prev" id="modalPrev" type="button" aria-label="Ảnh trước">‹</button><button class="modal-arrow next" id="modalNext" type="button" aria-label="Ảnh tiếp">›</button></div><div class="modal-thumbs" id="modalThumbs"></div></div><aside class="modal-details"><span class="eyebrow" id="modalCategory">DỰ ÁN TIÊU BIỂU</span><h2 id="modalTitle">Tên dự án</h2><p id="modalDescription"></p><div class="modal-meta"><span>NĂM</span><b id="modalYear"></b></div><div class="modal-hint mono">CHỌN ẢNH THU NHỎ ĐỂ XEM · NHẤN ESC ĐỂ ĐÓNG</div></aside></div></section></div>
 <script>
 (function(){
@@ -245,9 +295,14 @@ document.addEventListener("click",e=>{
 const a=e.target.closest('a[href^="/"]');
 if(!a||a.target==="_blank"||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
 const href=a.getAttribute("href");if(!pages[href])return;
-e.preventDefault();render(href,true);
+e.preventDefault();if(href==="/contact"){openContactModal();return;}render(href,true);
 });
 window.addEventListener("popstate",()=>render(routePath(),false));
 render(routePath(),false);
 })();
+</script><script>
+function openContactModal(){const m=document.getElementById("contactModal");if(!m)return;m.classList.add("open");m.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";}
+function closeContactModal(){const m=document.getElementById("contactModal");if(!m)return;m.classList.remove("open");m.setAttribute("aria-hidden","true");document.body.style.overflow="";}
+document.addEventListener("click",e=>{if(e.target.closest("[data-contact-close]"))closeContactModal();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeContactModal();});
 </script></body></html>
