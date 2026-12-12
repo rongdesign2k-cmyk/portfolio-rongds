@@ -255,6 +255,81 @@ body,body:before,header,.hero-card,.tool,.process,.skill-feature,.project-visual
 @media(max-width:950px){.navlinks{gap:8px}.theme-toggle{padding:7px 9px}.theme-toggle-label{display:none}}
 @media(max-width:620px){.navlinks{gap:6px}.theme-toggle{padding:7px;border-radius:50%;width:34px;height:34px;justify-content:center}.theme-toggle .theme-icon{left:7px}.navlinks .cta{padding:9px 10px}}
 @media(prefers-reduced-motion:reduce){.theme-icon,.theme-toggle,body,body:before,header{transition:none!important}}
+
+/* DAY MODE — CLEAN EDITORIAL LIGHT THEME */
+body[data-theme="day"]{--bg:#f5f5ef;--panel:#ffffff;--ink:#20251b;--muted:#626958;--line:#26351a26;--acid:#526b12;--orange:#a85b22;background:#f5f5ef;color:#20251b;color-scheme:light}
+body[data-theme="day"]:before{background:#f5f5ef;opacity:1}
+body[data-theme="day"]:after{background-image:linear-gradient(#29351a08 1px,transparent 1px),linear-gradient(90deg,#29351a08 1px,transparent 1px);mask-image:linear-gradient(90deg,#000,transparent 95%)}
+body[data-theme="day"] header{background:rgba(250,250,245,.96);backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid #26351a22;box-shadow:none}
+body[data-theme="day"] .brand,body[data-theme="day"] .navlinks a{color:#20251b}
+body[data-theme="day"] .navlinks a:hover,body[data-theme="day"] .navlinks a[aria-current="page"]{color:#526b12}
+body[data-theme="day"] .navlinks .cta{color:#40550b;border-color:#526b12;background:transparent}
+body[data-theme="day"] .theme-toggle{background:#fff;border-color:#526b1240;color:#27311c;box-shadow:none}
+body[data-theme="day"] .hero:before{background:none}
+body[data-theme="day"] .hero-title{color:#20251b;text-shadow:none}
+body[data-theme="day"] .hero-title .outline{-webkit-text-stroke:1.5px #20251b;color:transparent}
+body[data-theme="day"] .hero-title .lime{color:#526b12}
+body[data-theme="day"] .character-glow{display:none}
+body[data-theme="day"] .character-wrap,body[data-theme="day"] .avatar{filter:none;box-shadow:none}
+body[data-theme="day"] .avatar img{box-shadow:none;border-radius:0}
+body[data-theme="day"] .hero-card,body[data-theme="day"] .tool,body[data-theme="day"] .process{background:#fff!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:1px solid #26351a25!important;box-shadow:none!important;color:#20251b}
+body[data-theme="day"] .hero-card:after,body[data-theme="day"] .tool:after,body[data-theme="day"] .process:after{display:none}
+body[data-theme="day"] .hero-card h3,body[data-theme="day"] .hero-card p{color:#29311f}
+body[data-theme="day"] .hero-card h3{color:#526b12}
+body[data-theme="day"] .hero-card p,body[data-theme="day"] .hero-bottom p,body[data-theme="day"] .section-head>p,body[data-theme="day"] .copy,body[data-theme="day"] .process p,body[data-theme="day"] .project-info p,body[data-theme="day"] .page-intro p{color:#59614e}
+body[data-theme="day"] .badge-float{background:#526b12;color:#fff;box-shadow:none}
+body[data-theme="day"] .hero-bottom strong,body[data-theme="day"] .scroll,body[data-theme="day"] .fact b{color:#526b12}
+body[data-theme="day"] .section{border-top-color:#26351a20}
+body[data-theme="day"] .section-head h2{background:none;color:#20251b;-webkit-text-fill-color:#20251b}
+body[data-theme="day"] .statement span,body[data-theme="day"] .contact-title span{color:#526b12}
+body[data-theme="day"] .fact{border-top-color:#26351a30}
+body[data-theme="day"] .tool:hover,body[data-theme="day"] .process:hover{transform:translateY(-3px);border-color:#526b1280!important;background:#fff!important}
+body[data-theme="day"] .app,body[data-theme="day"] .skill-icon{box-shadow:none;border:1px solid #00000012}
+body[data-theme="day"] .skill-feature{background:#fff;border:1px solid #26351a25;box-shadow:none}
+body[data-theme="day"] .skill-feature:hover{background:#fbfcf5;border-color:#526b1270}
+body[data-theme="day"] .skill-feature h3{color:#20251b}
+body[data-theme="day"] .skill-feature p{color:#59614e}
+body[data-theme="day"] .skill-tags i{color:#48513c;border-color:#526b1240}
+body[data-theme="day"] .skill-mark{color:#526b12;filter:none}
+body[data-theme="day"] .mindset-cloud span{color:#39432d;border-color:#526b1240;background:transparent}
+body[data-theme="day"] .mindset-cloud span:hover{background:#526b12;color:#fff}
+body[data-theme="day"] .process-mark{color:#526b121c}
+body[data-theme="day"] .filter{color:#38402d;border-color:#526b1240;background:#fff}
+body[data-theme="day"] .filter.active,body[data-theme="day"] .filter:hover{background:#526b12;color:#fff;border-color:#526b12;box-shadow:none}
+body[data-theme="day"] .project-visual{background:#e9ebdf;box-shadow:none;border:1px solid #26351a20}
+body[data-theme="day"] .project-visual:after{background:linear-gradient(180deg,transparent 75%,#17200b55)}
+body[data-theme="day"] .project-open-label{background:#526b12;color:#fff}
+body[data-theme="day"] .project-info h3{color:#20251b}
+body[data-theme="day"] .project-info>span{color:#526b12}
+body[data-theme="day"] .empty{background:#fff;border-color:#526b1240;color:#59614e;backdrop-filter:none}
+body[data-theme="day"] .empty b{color:#20251b}
+body[data-theme="day"] .manifesto{background:#e5ebc8;color:#20251b}
+body[data-theme="day"] .manifesto .eyebrow{color:#526b12}
+body[data-theme="day"] .manifesto:after{color:#526b120b}
+body[data-theme="day"] .contact-list span,body[data-theme="day"] footer{color:#59614e}
+body[data-theme="day"] footer{border-top-color:#26351a25}
+body[data-theme="day"] #reading-progress{box-shadow:none;background:#526b12}
+body[data-theme="day"] #cursor-aura{display:none}
+body[data-theme="day"] .project-modal-backdrop{background:rgba(30,35,22,.35);backdrop-filter:blur(4px)}
+body[data-theme="day"] .project-modal-panel{background:#fff;color:#20251b;border:1px solid #526b1240;box-shadow:none}
+body[data-theme="day"] .modal-close{background:#f3f4ec;color:#20251b;box-shadow:none}
+body[data-theme="day"] .modal-topline{color:#526b12;border-bottom-color:#26351a25}
+body[data-theme="day"] .modal-main-image{background:#f0f1e9;border-color:#26351a25}
+body[data-theme="day"] .modal-main-image img{background:#f0f1e9}
+body[data-theme="day"] .modal-arrow{background:#fff;color:#20251b;border-color:#26351a40;backdrop-filter:none}
+body[data-theme="day"] .modal-thumb{background:#f0f1e9;border-color:#26351a30}
+body[data-theme="day"] .modal-details p{color:#59614e}
+body[data-theme="day"] .modal-meta span,body[data-theme="day"] .modal-hint{color:#626958}
+body[data-theme="day"] .modal-meta b{color:#526b12}
+body[data-theme="day"] .page-intro .mono{color:#526b12}
+body[data-theme="day"] .page-intro:after{background:linear-gradient(90deg,transparent,#526b12)}
+body[data-theme="day"] .ps-tool{filter:none;text-shadow:none;color:#24516a}
+body[data-theme="day"] .ps-tool.t-brush,body[data-theme="day"] .ps-tool.t-pen{color:#24516a}
+body[data-theme="day"] .ps-tool.t-type{color:#28384b}
+body[data-theme="day"] .lens{box-shadow:none}
+body[data-theme="day"] .skill-icon{box-shadow:none}
+body[data-theme="day"] .project-card:hover .project-info h3{color:#526b12}
+@media(prefers-reduced-motion:reduce){body[data-theme="day"] *{scroll-behavior:auto}}
 </style></head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="/">RONG<span>.</span>DESIGN</a><nav class="navlinks"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Chuyển sang giao diện ban ngày" aria-pressed="false"><span class="theme-icon theme-sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></span><span class="theme-icon theme-moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.6 8.6 0 1 0 20.2 15.4Z"/><path d="m16.8 3 .5 1.5 1.5.5-1.5.5-.5 1.5-.5-1.5-1.5-.5 1.5-.5z"/></svg></span><span class="theme-toggle-label">NGÀY / ĐÊM</span></button><a href="/about">GIỚI THIỆU</a><a href="/toolkit">CÔNG CỤ</a><a href="/projects">DỰ ÁN</a><a href="/process">QUY TRÌNH</a><a class="cta" href="/contact">LIÊN HỆ ↗</a></nav></div></header>
